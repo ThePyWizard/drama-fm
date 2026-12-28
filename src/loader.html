@@ -1,0 +1,42 @@
+<!-- Opening: the eyes peek, go wide, glance about, then drop into the logo and fly to the header. Any tap, key or scroll skips it. -->
+<style>
+#load{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
+#load i{position:absolute;inset:0;background:#000}
+#load svg{position:relative;width:clamp(190px,24vw,340px);height:auto;transform-origin:0 0;overflow:hidden}
+#lid{transform:translateY(202px)}
+.loading .logo svg{visibility:hidden}
+.logo .word{transition:opacity .5s .1s}.landing .logo .word{opacity:0}
+</style>
+<noscript><style>#load{display:none}</style></noscript>
+<div id="load" role="status" aria-label="Loading Drama FM"><i></i><svg viewBox="0 0 840 404" aria-hidden="true"><g fill="#FFC928"><circle cx="202" cy="202" r="202"/><circle cx="638" cy="202" r="202"/></g><g id="pup"><circle cx="282" cy="202" r="88"/><circle cx="718" cy="202" r="88"/></g><g id="lid"><path d="M-5-212H409V202H-5ZM431-212H845V202H431Z"/></g></svg></div>
+<script>
+(async()=>{
+const L=document.getElementById('load'),S=L.querySelector('svg'),B=L.querySelector('i'),pup=document.getElementById('pup'),lid=document.getElementById('lid'),H=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+// ready once the lettering and first cover are in, or after 4 seconds whatever happens
+const ready=()=>(document.querySelector('#art img.on')&&document.getElementById('type').media==='all'&&document.fonts.status==='loaded')||performance.now()-t0>4000;
+let skip;const skipped=new Promise(r=>skip=r),E=['pointerdown','keydown','wheel','touchmove'];E.forEach(e=>addEventListener(e,skip,{passive:true}));
+H.classList.add('loading');
+// lid: 202 shut, 0 half (the logo), -212 wide. pupil: -165 left, -80 middle, 0 right (the logo)
+const run=(el,k,ms)=>el.animate(k.map(([offset,v,easing])=>({offset,transform:el===lid?`translateY(${v}px)`:`translateX(${v}px)`,easing:easing||'linear'})),{duration:ms,fill:'forwards'});
+const snap='cubic-bezier(.2,1.3,.4,1)',move='cubic-bezier(.7,0,.2,1)';let A=[];
+const play=async(l,p,ms)=>{const old=A;A=[run(lid,l,ms),run(pup,p,ms)];old.forEach(a=>a.cancel());await Promise.race([Promise.all(A.map(a=>a.finished)),skipped.then(()=>'skip')])};
+let gone=false;skipped.then(()=>gone=true);
+if(calm){lid.style.transform='none';while(!ready()&&!gone)await wait(80)}
+else{
+ await play([[0,202],[.07,202,move],[.15,138],[.3,138,snap],[.4,-212],[.73,-212,move],[.82,0],[1,0]],[[0,-80],[.17,-80,move],[.22,-20],[.28,-20,move],[.34,-80],[.45,-80,move],[.5,-165],[.6,-165,move],[.67,0],[1,0]],2400);
+ // still loading: keep glancing and blinking
+ while(!ready()&&!gone)await play([[0,0],[.44,0,move],[.5,202,move],[.57,0],[1,0]],[[0,0],[.18,0,move],[.27,-165],[.62,-165,move],[.72,0],[1,0]],1900);
+}
+E.forEach(e=>removeEventListener(e,skip));
+// swap to the real logo shape, then land on the header logo
+A.forEach(a=>a.cancel());S.innerHTML='<path fill="#FFC928" fill-rule="evenodd" d="%EYES404%"/>';
+const T=document.querySelector('header .eyes'),end=()=>{H.classList.remove('loading','landing');L.remove()};
+if(!T||calm)return end();
+const a=S.getBoundingClientRect(),t=T.getBoundingClientRect(),k=t.width/a.width,o={duration:680,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'};
+L.style.pointerEvents='none';
+B.animate({opacity:[1,0]},{duration:560,delay:120,easing:'ease-out',fill:'forwards'});
+const F=t.bottom>0?S.animate({transform:['none',`translate(${t.left-a.left}px,${t.top-a.top-k*a.height/2}px) scale(${k})`]},o):S.animate({opacity:[1,0]},o);
+await F.finished;H.classList.add('landing');H.classList.remove('loading');T.getBoundingClientRect();end();
+})();
+</script>
