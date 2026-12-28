@@ -26,4 +26,5 @@ Open http://localhost:8000 to check it.
 ## Put it live
 
 GitHub Pages: Settings, Pages, Deploy from a branch, `main`, folder `/docs`.
-Netlify, Vercel or Cloudflare Pages: no build command, output folder `docs`.
+Vercel: `vercel.json` already points it at `docs`, so every push to `main` deploys.
+Netlify or Cloudflare Pages: no build command, output folder `docs`.
