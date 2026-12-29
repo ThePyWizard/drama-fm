@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>%TITLE%: episodes and synopsis | Drama FM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="%PREMISE%">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%ICON%">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+%BASE%
+.top{position:relative;isolation:isolate}
+.glow{position:absolute;inset:0 0 -140px;z-index:-1;overflow:hidden;mask:linear-gradient(#000 50%,transparent)}
+.glow img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(34px) saturate(1.25);opacity:.62}
+.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000e0,#00000085 48%,#00000038)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,560px);gap:clamp(32px,6vw,112px);align-items:center;padding-block:clamp(16px,3vw,48px)}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500;color:#ffffffc4}.back:hover{color:#fff}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+h1{font:400 clamp(44px,5.6vw,90px)/1.03 var(--story);letter-spacing:-.042em;text-wrap:balance;margin-top:12px}
+.genre{margin-top:16px;font-weight:600;color:var(--sun)}
+.syn{margin-top:20px;display:grid;gap:14px;max-width:56ch;font-size:clamp(17px,1.25vw,19px);color:#ffffffde}
+.hero .btn{margin-top:30px;gap:12px}.btn svg{width:18px;height:18px;fill:currentColor}
+.art{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;isolation:isolate;background:#0c0a09;box-shadow:0 40px 110px #000000b8}
+.art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art video{opacity:0;transition:opacity .6s}.art video.on{opacity:1}
+.art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff17;pointer-events:none}
+.still{position:absolute;right:16px;top:16px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#000000a6;color:#fff}.still:hover{background:#000}
+.still svg{width:15px;height:15px;fill:currentColor}
+
+#episodes{padding-block:clamp(64px,8vw,120px)}
+.eps{margin-top:clamp(24px,3vw,44px);border-top:1px solid var(--line)}
+.eps details{border-bottom:1px solid var(--line)}
+.eps summary{display:grid;grid-template-columns:56px minmax(0,1fr) auto 24px;gap:4px 20px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}
+.eps summary::-webkit-details-marker{display:none}
+.num{font:400 40px/1 var(--story);color:var(--dim)}
+summary:hover .num,[open] .num{color:var(--sun)}
+.eps b{display:block;font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.015em}
+.blurb{display:block;color:var(--dim);margin-top:4px;max-width:62ch}
+.len{font-size:15px;color:var(--dim);white-space:nowrap;text-align:right}.len em{display:block;font-style:normal;color:var(--text)}.len .free{color:var(--sun)}
+.chev{width:18px;height:18px;fill:none;stroke:var(--dim);stroke-width:2;justify-self:end;transition:transform .2s}[open] .chev{transform:rotate(180deg)}
+.panel{padding:2px 44px 32px 76px}
+.panel .btn{gap:12px}.panel .note{max-width:56ch;margin-bottom:18px;color:#ffffffd1}
+.cap{min-height:5.6em;margin-bottom:12px}
+.cap .who{font-weight:600;color:var(--sun)}
+.cap .line{font:400 clamp(24px,2.4vw,36px)/1.18 var(--story);letter-spacing:-.018em;margin-top:6px;max-width:32ch;text-wrap:balance}
+.seek{display:flex;align-items:center;gap:14px;max-width:520px;margin-top:18px;font-size:14px;color:#ffffffb8;font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:28px}.art{order:-1;width:min(100%,42svh);margin-inline:auto}
+ .glow::after{background:linear-gradient(#0000004d,#000000b8 46%)}
+ .eps summary{grid-template-columns:32px minmax(0,1fr) 20px;gap:4px 14px;padding:20px 0;align-items:start}.num{font-size:28px}
+ .len{grid-column:2;grid-row:2;text-align:left}.len em{display:inline;margin-left:10px}.chev{grid-column:3;grid-row:1;margin-top:4px}
+ .panel{padding:0 0 28px 46px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pl" viewBox="0 0 22 22"><path d="M5 2v18l15-9z"/></symbol><symbol id="pa" viewBox="0 0 22 22"><path d="M4 2h5v18H4zM13 2h5v18h-5z"/></symbol></svg>
+<div class="top">
+ <div class="glow" aria-hidden="true"><img src="../covers/s/%ID%.jpg" alt=""></div>
+ <div class="wrap"><header>
+  <a class="logo" href="../index.html" aria-label="Drama FM">%LOGO%</a>
+  <nav aria-label="Main"><a href="../index.html#how">How it works</a><a href="../index.html#stories">Stories</a><a href="../index.html#pay">Pricing</a></nav>
+  <a class="join" href="../index.html#join">Get early access</a>
+ </header></div>
+ <main>
+ <div class="wrap hero">
+  <div>
+   <a class="back" href="../index.html#stories"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6"/></svg>All stories</a>
+   <h1>%TITLE%</h1>
+   <p class="genre">%GENRE%</p>
+   <div class="syn">%SYNOPSIS%</div>
+   <button class="btn" id="hear" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pl"/></svg><span>Hear the opening</span></button>
+  </div>
+  <div class="art"><img src="../covers/l/%ID%.jpg" alt="Cover art for %TITLE%"><video id="film" src="../loops/%ID%.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="still" id="still" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pa"/></svg></button></div>
+ </div>
+ <section id="episodes"><div class="wrap"><h2>Episodes</h2><div class="eps">%EPISODES%</div></div></section>
+ </main>
+</div>
+<footer><div class="wrap foot"><a class="logo" href="../index.html" aria-label="Drama FM">%LOGO%</a><a href="../index.html#stories">Stories</a><a href="../index.html#pay">Pricing</a><a href="../index.html#join">Early access</a><p>The scenes on this page use AI voices. Stories shown are in development. © 2026 Drama FM</p></div></footer>
+<audio id="au" src="../audio/%ID%.mp3" preload="none"></audio>
+<script>
+{
+const CUES=%CUES%,DUR=%DUR%;
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const au=$('au'),seek=$('seek'),film=$('film'),buttons=[$('hear'),$('play')];
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const say=(w,l)=>{if($('line').textContent!==l){$('who').textContent=w;$('line').textContent=l}};
+const place=t=>{seek.value=t;seek.style.setProperty('--p',Math.min(100,t/DUR*100)+'%');seek.setAttribute('aria-valuetext',mmss(t));$('now').textContent=mmss(t);
+ const c=CUES.filter(c=>t>=c.t-.08).pop();c?say(c.who,c.text):say('Episode 1','The story begins.')};
+const label=(on,text)=>buttons.forEach(b=>{b.querySelector('use').setAttribute('href',on?'#pa':'#pl');b.querySelector('span').textContent=text});
+let raf=0;const tick=()=>{place(au.currentTime);raf=requestAnimationFrame(tick)};
+const go=()=>au.play().catch(e=>{if(e.name!=='AbortError')say('Episode 1','The sound didn’t load. Check your connection and press play again.')});
+const toggle=()=>au.paused?go():au.pause();
+$('play').addEventListener('click',toggle);
+$('hear').addEventListener('click',()=>{const start=au.paused;toggle();if(start){$('ep1').open=true;$('ep1').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}});
+seek.addEventListener('input',()=>{const t=+seek.value;au.currentTime=t;place(t)});
+au.addEventListener('play',()=>{label(true,'Pause');cancelAnimationFrame(raf);tick()});
+au.addEventListener('pause',()=>{cancelAnimationFrame(raf);label(false,'Keep listening')});
+au.addEventListener('ended',()=>{cancelAnimationFrame(raf);place(0);say('To be continued','Get early access to hear what happens next.');label(false,'Play again')});
+// choosing an episode closes the others, stops the clip if it was playing, and gives the episode its own link
+const eps=[...document.querySelectorAll('.eps details')];
+const choose=d=>{eps.forEach(o=>o.open=o===d);if(d.id!=='ep1')au.pause()};
+eps.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{if(d.open)return;e.preventDefault();choose(d);history.replaceState(null,'','#'+d.id)}));
+const jump=()=>{const d=eps.find(e=>'#'+e.id===location.hash);if(d){choose(d);d.scrollIntoView({block:'center'})}};
+addEventListener('hashchange',jump);jump();
+// moving cover
+let moving=!calm&&!navigator.connection?.saveData;
+const roll=()=>{moving&&!document.hidden?film.play().catch(()=>{}):film.pause();$('still').setAttribute('aria-label',moving?'Stop the moving cover':'Play the moving cover');$('still').querySelector('use').setAttribute('href',moving?'#pa':'#pl')};
+film.addEventListener('playing',()=>film.classList.add('on'));$('still').addEventListener('click',()=>{moving=!moving;roll()});document.addEventListener('visibilitychange',roll);roll();
+}
+</script>
+</body>
+</html>

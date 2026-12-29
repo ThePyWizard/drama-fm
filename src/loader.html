@@ -12,6 +12,8 @@
 <script>
 (async()=>{
 const L=document.getElementById('load'),S=L.querySelector('svg'),B=L.querySelector('i'),pup=document.getElementById('pup'),lid=document.getElementById('lid'),H=document.documentElement;
+// coming back from a story page: no need to watch the opening again
+if(document.referrer.startsWith(location.origin+'/'))return L.remove();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
 // ready once the lettering and first cover are in, or after 4 seconds whatever happens
 const ready=()=>(document.querySelector('#art img.on')&&document.getElementById('type').media==='all'&&document.fonts.status==='loaded')||performance.now()-t0>4000;

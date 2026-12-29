@@ -10,20 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="type" rel="stylesheet" media="print" onload="this.media='all'" onerror="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"></noscript>
 <style>
-:root{color-scheme:dark;--sun:#FFC928;--ink:#140A10;--text:#F6F1E7;--dim:#AAA297;--line:#ffffff1f;--lamp:#7a5a10;--pad:clamp(20px,4.6vw,72px);--story:Newsreader,"Iowan Old Style",Georgia,serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:40px;background:#000}
-body{margin:0;background:#000;color:var(--text);font:400 16px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;padding:0;font-weight:inherit}ul,ol{list-style:none}
-h2{font:400 clamp(34px,4.3vw,62px)/1.04 var(--story);letter-spacing:-.025em;text-wrap:balance}
-a{color:inherit;text-decoration:none}
-img{display:block;height:auto}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
-:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:4px}
-.wrap{padding-inline:var(--pad);max-width:1680px;margin-inline:auto}
+%BASE%
 section{padding-top:clamp(96px,12vw,184px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--sun);color:var(--ink);font-weight:600}
-.btn:hover{background:#ffd75c}
 
 /* stage */
 .stage{position:relative;min-height:max(100svh,660px);display:flex;flex-direction:column;isolation:isolate}
@@ -31,14 +19,6 @@ section{padding-top:clamp(96px,12vw,184px)}
 .glow img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(34px) saturate(1.25);opacity:0;transition:opacity 1.1s}
 .glow img.on{opacity:.62}
 .glow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000e0,#00000085 48%,#00000038)}
-header{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);min-height:88px}
-.logo{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;flex:none}
-.logo svg{height:25px;width:auto;display:block}.logo .eyes{fill:var(--sun)}.logo .word{fill:var(--text)}
-header nav{display:flex;gap:clamp(18px,2.6vw,40px)}
-header a:not(.logo){display:flex;align-items:center;min-height:44px;font-weight:500;font-size:15px}
-header nav a{color:#ffffffc4}header nav a:hover{color:#fff}
-header .join{white-space:nowrap;border:1px solid #ffffff57;border-radius:22px;padding:0 20px}
-header .join:hover{background:#fff;border-color:#fff;color:#000}
 .show{flex:1;display:grid;grid-template-columns:minmax(0,1fr) min(44vw,100svh - 312px,680px);gap:clamp(32px,6vw,112px);align-items:center;padding-block:8px 28px}
 .art{position:relative;aspect-ratio:1;background:#0c0a09;box-shadow:0 40px 110px #000000b8}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
@@ -61,9 +41,6 @@ header .join:hover{background:#fff;border-color:#fff;color:#000}
 .meta{line-height:1.35}.meta b{display:block;font-weight:600}.meta span{color:#ffffffb8;font-size:15px}
 .seek{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:520px;font-size:14px;color:#ffffffb8;font-variant-numeric:tabular-nums;transition:opacity .3s,visibility .3s}
 .stage:not(.live) .seek{opacity:0;visibility:hidden}
-input[type=range]{--p:0%;appearance:none;flex:1;height:24px;margin:0;background:linear-gradient(90deg,var(--sun) var(--p),#ffffff45 0) center/100% 3px no-repeat;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--sun)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--sun)}
 .rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(8px,1vw,16px);padding-bottom:30px}
 .rail button{position:relative;display:block;width:100%;opacity:.6;transition:opacity .25s,transform .25s}
 .rail img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 0}
@@ -78,14 +55,14 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .moods button:hover{color:var(--text)}
 .moods [aria-pressed=true]{color:var(--text);border-color:var(--sun)}
 .lib{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(14px,1.7vw,28px);margin-top:clamp(36px,4vw,60px)}
-.lib button{display:block;width:100%}
+.lib li{position:relative;container-type:inline-size}.lib a{display:block}
 .lib .pic{position:relative;display:block;overflow:hidden;background:#0c0a09}
 .lib img{width:100%;aspect-ratio:1;object-fit:cover}
-.lib .row{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:12px;align-items:start;margin-top:16px}
-.lib .row i{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff57;color:var(--sun);display:grid;place-items:center}
-.lib button:hover .row i,.lib .on .row i{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.lib .row{display:block;margin-top:16px;padding-right:52px;min-height:40px}
+.lib button{position:absolute;right:0;top:calc(100cqw + 16px);width:40px;height:40px;border-radius:50%;border:1px solid #ffffff57;color:var(--sun);display:grid;place-items:center}
+.lib button:hover,.lib button.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .lib svg{width:15px;height:15px;fill:currentColor}
-.lib img{transition:scale .6s cubic-bezier(.2,.7,.2,1)}.lib button:hover :is(img,.loop){scale:1.035}
+.lib img{transition:scale .6s cubic-bezier(.2,.7,.2,1)}.lib a:hover :is(img,.loop){scale:1.035}
 .lib b{display:block;font-weight:600;font-size:18px;line-height:1.3;letter-spacing:-.015em}
 .lib .g{display:block;color:var(--dim);font-size:15px}
 .lib .t{display:block;margin-top:8px;font:400 17px/1.36 var(--story);color:#dcd5c9}
@@ -102,6 +79,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .hall b{display:block;font-weight:600;font-size:18px;margin-top:8px}
 .hall span{font-size:15px;color:#ffffffc9}
 .hall .free{color:var(--sun)}
+.hall a{position:absolute;inset:0;z-index:2;border-radius:inherit}.hall a:focus-visible{outline-offset:-4px}
 
 .pay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,8vw,140px)}
 .pay div{padding:28px 0;border-top:1px solid var(--line)}
@@ -127,10 +105,6 @@ form .btn{min-height:56px;border-radius:28px}
 .phone q{display:block;quotes:none;font:400 21px/1.22 var(--story);margin-top:18px;min-height:3.7em}
 .phone u{display:block;height:3px;background:linear-gradient(90deg,var(--sun) 34%,#ffffff4d 0);margin-top:14px}
 
-footer{border-top:1px solid var(--line);background:#000;position:relative}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px;padding-block:34px 44px;color:var(--dim);font-size:15px}
-.foot a:not(.logo){min-height:44px;display:flex;align-items:center}.foot a:hover{color:var(--text)}
-.foot .logo{color:var(--text)}.foot p{width:100%}
 
 /* small player once the stage is out of view */
 .mini{position:fixed;z-index:9;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));width:min(660px,100% - 32px);display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:16px;align-items:center;padding:10px 14px 10px 10px;background:#1a1715;border:1px solid #ffffff2e;border-radius:16px;box-shadow:0 18px 60px #000;transform:translate(-50%,160%);visibility:hidden;transition:transform .35s,visibility .35s;overflow:hidden}
@@ -155,14 +129,13 @@ footer{border-top:1px solid var(--line);background:#000;position:relative}
 .eps i{font:400 24px/1 var(--story);width:16px}.eps em{margin-left:auto;font-style:normal;font-size:14px;color:var(--dim)}.eps .nx em{background:var(--sun);color:var(--ink);font-weight:600;border-radius:14px;padding:3px 12px}
 /* rounded covers: corner grows with the picture; a faint inner edge keeps dark covers crisp on black */
 .art{border-radius:28px;overflow:hidden;isolation:isolate}.still{right:16px;top:16px}
-.lib .pic,.lib button{border-radius:18px}.lib .pic{isolation:isolate}
+.lib .pic,.lib a{border-radius:18px}.lib .pic{isolation:isolate}
 .rail img,.rail button{border-radius:12px}.rail button::after{border-radius:2px}
 .hall{gap:10px}.hall li{border-radius:20px;isolation:isolate}
 .mini img{border-radius:10px}
 .art::after,.lib .pic::after,.hall li::before,.rail button::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff17;pointer-events:none}
 @media(max-width:1000px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){
- header{min-height:68px}header nav{display:none}
  .show{grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding-block:4px 22px}
  .art{order:-1;width:min(100%,36svh);margin-inline:auto}
  .say{min-height:216px}.say h1{font-size:clamp(42px,12vw,68px)}.intro p{margin-top:16px}
@@ -177,8 +150,7 @@ footer{border-top:1px solid var(--line);background:#000;position:relative}
  .pay,.end .wrap{grid-template-columns:minmax(0,1fr)}
  .phone{margin-top:12px;width:min(300px,84%)}
 }
-@media(max-width:560px){.art{border-radius:22px}.lib .pic,.lib button{border-radius:14px}header .logo svg{height:16px}header a.join{padding:0 14px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:560px){.art{border-radius:22px}.lib .pic,.lib a{border-radius:14px}}
 </style>
 </head>
 <body id="home">
@@ -245,29 +217,19 @@ const SIGNUP_URL='';
 const SC=%SCENES%;
 const ART=%ART%;
 // Stories: image and audio name, title, genre, moods, premise
-const ST=[
-['room-9','Room 9','Thriller',['Thriller','Can’t sleep'],'A night clerk gets a call from a room nobody has slept in since March. The caller knows her name.'],
-['wrong-groom','The Wrong Groom','Romance',['Romance','Family secrets'],'Ada marries a man she met once. At the reception, his twin brother asks why she’s wearing his ring.'],
-['moon-debt','Moon Debt','Werewolf romance',['Romance','Fantasy','Werewolves'],'Her father owed the pack a daughter. Ines goes in her sister’s place, and the alpha can smell the lie.'],
-['salt-crown','The Salt Crown','Fantasy',['Fantasy','Revenge'],'The sea returns a drowned king’s crown to a fisherman’s daughter, and the court wants it back.'],
-['last-train','Last Train to Ivy Hill','Horror',['Horror','Can’t sleep'],'The station closed in 1974. Every night at 2:10, one passenger still gets off.'],
-['mrs-nobody','Mrs. Nobody','Revenge',['Revenge','Romance'],'He erased her name from everything they built. Five years later, she buys his company.'],
-['dragons-tax','The Dragon’s Tax','Fantasy',['Fantasy'],'Every village pays the dragon in gold. This year it asks for an accountant.'],
-['signal-lost','Signal Lost','Sci-fi',['Sci-fi','Thriller'],'The rescue ship finally answers. It’s calling from forty years ago.'],
-['lighthouse-wife','The Lighthouse Wife','Mystery',['Mystery','Family secrets'],'The keeper says his wife left in the storm. Someone is still lighting the lamp.'],
-['king-of-nothing','King of Nothing','Drama',['Revenge','Family secrets'],'A media tycoon wakes from a coma to find his three children have already split the empire.']];
+const ST=%STORIES%;
 // Room 9 episodes: name, length, free, which part of the picture to keep when narrow
-const EP=[['The phone rings','9 min',1,'30%'],['Checkout time','11 min',1,'52%'],['The guest book','10 min',1,'48%'],['What Mara signed','12 min',0,'46%'],['Room 10','9 min',0,'84%']];
+const EP=%EP%;
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,all=(q,r=document)=>[...r.querySelectorAll(q)];
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const stage=$('stage'),au=$('au'),mini=$('mini');let cur,shown=-9,raf=0,away=false;
 
 $('rail').innerHTML=ST.map(s=>`<li><button type="button" data-k="${s[0]}" aria-label="Play the opening of ${s[1]}"><img src="covers/s/${s[0]}.jpg" alt="" width="300" height="300"></button></li>`).join('');
-const card=s=>`<li><button type="button" data-k="${s[0]}"><span class="pic"><img src="covers/${s[0]}.jpg" alt="" width="800" height="800" loading="lazy"><video class="loop" data-src="loops/${s[0]}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><span class="row"><span><b>${s[1]}</b><span class="g">${s[2]}</span></span><i><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pl"/></svg></i></span><span class="t">${s[4]}</span></button></li>`;
+const card=s=>`<li><a href="stories/${s[0]}.html"><span class="pic"><img src="covers/${s[0]}.jpg" alt="" width="800" height="800" loading="lazy"><video class="loop" data-src="loops/${s[0]}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span><span class="row"><b>${s[1]}</b><span class="g">${s[2]}</span></span><span class="t">${s[4]}</span></a><button type="button" data-k="${s[0]}"><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pl"/></svg></button></li>`;
 const moods=['Everything',...new Set(ST.flatMap(s=>s[3]))];
 $('moods').innerHTML=moods.map(m=>`<button type="button" aria-pressed="false">${m}</button>`).join('');
 const pick=m=>{all('#moods button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===m));$('lib').innerHTML=ST.filter(s=>m==='Everything'||s[3].includes(m)).map(card).join('');seen.forEach(v=>{if(v!==film){eye.unobserve(v);seen.delete(v)}});all('#lib .loop').forEach(watch);sync()};
-$('hall').innerHTML=EP.map((e,i)=>`<li><img src="covers/ep${i+1}.jpg" alt="" width="800" height="800" loading="lazy" style="object-position:${e[3]} 50%"><div><p class="n">${i+1}</p><b>${e[0]}</b><span>${e[1]}, </span><span class="${e[2]?'free':''}">${e[2]?'free':'unlock to listen'}</span></div></li>`).join('');
+$('hall').innerHTML=EP.map((e,i)=>`<li><img src="covers/ep${i+1}.jpg" alt="" width="800" height="800" loading="lazy" style="object-position:${e[3]} 50%"><div><p class="n">${i+1}</p><b>${e[0]}</b><span>${e[1]}, </span><span class="${e[2]?'free':''}">${e[2]?'free':'unlock to listen'}</span></div><a href="stories/room-9.html#ep${i+1}" aria-label="Room 9, episode ${i+1}: ${e[0]}"></a></li>`).join('');
 
 // moving covers: only the ones on screen play; one button stops them all; off by default for reduced motion or data saver
 let moving=!calm&&!navigator.connection?.saveData;const film=$('film'),seen=new Set();
@@ -279,7 +241,7 @@ $('still').addEventListener('click',()=>{moving=!moving;rollAll()});document.add
 
 // swap two stacked images so covers cross-fade
 const fade=(box,src)=>{const [a,b]=all('img',box),off=a.classList.contains('on')?b:a,on=off===a?b:a;off.dataset.w=src;off.onload=()=>{if(off.dataset.w!==src)return;off.classList.add('on');on.classList.remove('on')};off.src=src};
-const sync=()=>all('[data-k]').forEach(b=>{const me=b.dataset.k===cur?.[0],on=me&&!au.paused;if(b.closest('.rail'))me?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');else{b.classList.toggle('on',!!on);b.querySelector('use').setAttribute('href',on?'#pa':'#pl');b.setAttribute('aria-label',`${on?'Pause':'Play the opening of'} ${b.querySelector('b').textContent}`)}});
+const sync=()=>all('[data-k]').forEach(b=>{const me=b.dataset.k===cur?.[0],on=me&&!au.paused;if(b.closest('.rail'))me?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');else{b.classList.toggle('on',!!on);b.querySelector('use').setAttribute('href',on?'#pa':'#pl');b.setAttribute('aria-label',`${on?'Pause':'Play the opening of'} ${ST.find(s=>s[0]===b.dataset.k)[1]}`)}});
 const say=(w,l)=>{$('who').textContent=$('mw').textContent=w;$('line').textContent=$('ml').textContent=l};
 const load=k=>{if(cur?.[0]===k)return;const s=ST.find(x=>x[0]===k),q=SC[k].cues;all('.rail button').forEach(b=>b.style.setProperty('--p',0));cur=s;shown=-9;
  fade($('glow'),ART[k].b);fade($('art'),`covers/l/${k}.jpg`);film.classList.remove('on');film.pause();film.src=`loops/${k}.mp4`;roll(film);document.documentElement.style.setProperty('--lamp',ART[k].c+'99');
