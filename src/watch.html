@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch %TITLE% | Drama FM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="%PREMISE%">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%ICON%">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+%BASE%
+[hidden]{display:none!important}
+body{height:100dvh;overflow:hidden}
+.room{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate}
+.room>img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(40px);opacity:.35;z-index:-1}
+.screen{position:relative;height:100dvh;width:min(100vw,100dvh*9/16);background:#000;overflow:hidden}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tap{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;outline-offset:-6px}
+.tap span{width:84px;height:84px;border-radius:50%;background:#000000a6;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.paused .tap span{opacity:1}.tap svg{width:34px;height:34px;fill:#fff}
+.bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 40px;background:linear-gradient(#000000b3,transparent);pointer-events:none}
+.bar>*{pointer-events:auto}.bar .logo svg{height:16px}
+.icon{width:44px;height:44px;border-radius:50%;background:#00000080;display:grid;place-items:center;flex:none}.icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.unmute{position:absolute;top:calc(68px + env(safe-area-inset-top));left:50%;translate:-50% 0;min-height:44px;padding:0 20px;border-radius:22px;background:#fff;color:#000;font-weight:600;white-space:nowrap}
+.foot2{position:absolute;inset:auto 0 0;padding:56px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000000d9);pointer-events:none}
+.foot2>*{pointer-events:auto}
+.now{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.now b{display:block;font-weight:600;line-height:1.3}.now small{color:#ffffffc9;font-size:14px}
+.now button{min-height:44px;padding:0 18px;border-radius:22px;background:#ffffff2e;font-weight:600;white-space:nowrap}
+.foot2 input{width:100%;margin-top:6px;display:block}
+.sheet{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;background:#000000b3}
+.card{background:#1a1715;border-radius:24px 24px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));max-height:86%;overflow:auto}
+.card h2{font-size:32px}.card>p{margin-top:10px;color:#ffffffd1}
+.head2{display:flex;align-items:center;justify-content:space-between}
+.list{margin-top:12px}.list button{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;min-height:56px;border-bottom:1px solid var(--line);font-weight:500}
+.list i{font:400 24px/1 var(--story);color:var(--dim)}.list [aria-current] :is(i,b){color:var(--sun)}.list small{color:var(--dim);font-size:14px}
+form{display:grid;gap:10px;margin-top:18px}form label{font-weight:600}
+input[type=email]{min-height:52px;border:1px solid #8b8479;border-radius:26px;background:#000;color:var(--text);padding:0 20px;font:16px Geist,"Helvetica Neue",Arial,sans-serif}
+.msg{min-height:1.5em;font-size:15px}.plain{width:100%;min-height:48px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<main class="room"><img src="%POSTER%" alt="">
+ <div class="screen paused" id="screen">
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">%TITLE%</h1>
+  <video id="v" playsinline poster="%POSTER%"></video>
+  <button class="tap" id="tap" type="button" aria-label="Play"><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 2v18l14-9z"/></svg></span></button>
+  <div class="bar"><a class="logo" href="../index.html" aria-label="Drama FM home">%LOGO%</a>
+   <button class="icon" id="mute" type="button" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path id="off" d="m17 9 5 6m0-6-5 6" hidden/></svg></button></div>
+  <button class="unmute" id="unmute" type="button" hidden>Tap for sound</button>
+  <div class="foot2"><div class="now"><div><b id="title"></b><small id="sub"></small></div><button id="open" type="button">Episodes</button></div>
+   <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Position in the episode"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Episodes" hidden><div class="card"><div class="head2"><h2>Episodes</h2><button class="icon" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><ol class="list" id="list"></ol></div></div>
+  <div class="sheet" id="ask" role="dialog" aria-modal="true" aria-labelledby="askh" hidden><div class="card"><h2 id="askh"></h2><p id="askp"></p>
+   <form id="form" novalidate><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg" required><button class="btn" type="submit">Email me</button></form>
+   <p class="msg" id="msg" role="status"></p><button class="plain" id="skip" type="button"></button></div></div>
+ </div>
+</main>
+<script>
+{
+const S=%SERIES%; // id, title, episodes: title, file or null, captions or null
+const $=i=>document.getElementById(i),v=$('v'),screen=$('screen'),seek=$('seek'),KEY='dramafm:'+S.id;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch{}}};
+const E=S.episodes,ready=i=>!!E[i]?.src;let cur=0,resumeAt=0,saved=0,after=null;
+
+// Viewing steps. Each viewer counts once per step, and nobody who asks not to be tracked is counted.
+const quiet=navigator.globalPrivacyControl||navigator.doNotTrack==='1',sent=new Set();
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let me=quiet?null:store.get('dramafm:viewer');if(!quiet&&!me){me=newId();store.set('dramafm:viewer',me)}
+const count=(episode,step)=>{const k=episode+step;if(quiet||sent.has(k))return;sent.add(k);fetch('/api/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({series:S.id,episode,step,viewer:me})}).catch(()=>{})};
+const midnight=d=>new Date(d).setHours(0,0,0,0);
+if(!quiet){const first=store.get(KEY+':first')||Date.now();store.set(KEY+':first',first);const days=Math.round((midnight(Date.now())-midnight(first))/864e5);count(0,'visit');if(days===1)count(0,'nextday');if(days>=7&&days<14)count(0,'nextweek')}
+
+$('list').innerHTML=E.map((e,i)=>`<li><button type="button" data-i="${i}"><i>${i+1}</i><b></b><small>${e.src?'':'Coming soon'}</small></button></li>`).join('');
+const rows=[...document.querySelectorAll('#list button')];rows.forEach((b,i)=>b.querySelector('b').textContent=E[i].title);
+
+const next=document.createElement('video');next.preload='auto';next.muted=true;
+const load=(i,t=0)=>{cur=i;resumeAt=t;saved=t;v.innerHTML='';if(E[i].captions){const k=document.createElement('track');Object.assign(k,{kind:'captions',srclang:'en',label:'English',src:E[i].captions,default:true});v.append(k)}
+ v.src=E[i].src;seek.value=0;seek.style.setProperty('--p','0%');$('title').textContent=E[i].title;$('sub').textContent=`${S.title}, episode ${i+1} of ${E.length}`;
+ rows.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));try{history.replaceState(null,'','#ep'+(i+1))}catch{}store.set(KEY,{ep:i,t})};
+const sound=()=>{const off=v.muted;$('on').toggleAttribute('hidden',off);$('off').toggleAttribute('hidden',!off);$('on').style.display=off?'none':'';$('off').style.display=off?'':'none';$('mute').setAttribute('aria-label',off?'Turn sound on':'Turn sound off');if(!off)$('unmute').hidden=true};
+// Browsers often refuse to start with sound. Then it starts silent, with a button for sound.
+const play=async()=>{try{await v.play()}catch(e){if(e.name!=='NotAllowedError'||v.muted)return;v.muted=true;$('unmute').hidden=false;try{await v.play()}catch{v.muted=false;$('unmute').hidden=true}}};
+const show=(box,on)=>{box.hidden=!on;if(on){v.pause();box.querySelector('button:not([hidden]),input').focus()}else $('tap').focus({preventScroll:true})};
+const ask=(h,p,skip,then)=>{$('askh').textContent=h;$('skip').textContent=skip;after=then;const joined=!!store.get('dramafm:joined');$('form').hidden=joined;$('msg').textContent='';$('askp').textContent=joined?'You’re on the list, so we’ll email you when there’s more to watch.':p;show($('ask'),true)};
+const go=i=>{if(ready(i)){load(i);play()}else{count(0,'end');ask(E[i]?`Episode ${i+1} isn’t out yet`:'That’s the last episode','Leave your email and we’ll tell you when there’s more to watch.',ready(0)?'Watch from the start':'Close',()=>{load(0);play()})}};
+
+$('tap').onclick=()=>v.paused?play():v.pause();
+$('mute').onclick=()=>{v.muted=!v.muted};$('unmute').onclick=()=>{v.muted=false;$('unmute').hidden=true;if(v.paused)play()};v.onvolumechange=sound;
+v.onplay=()=>{screen.classList.remove('paused');$('tap').setAttribute('aria-label','Pause')};
+v.onpause=()=>{screen.classList.add('paused');$('tap').setAttribute('aria-label','Play')};
+v.onplaying=()=>count(cur+1,'start');
+v.onloadedmetadata=()=>{seek.max=v.duration;if(resumeAt>1&&resumeAt<v.duration-3){v.currentTime=seen=resumeAt}resumeAt=0};
+let seen=0,last=0; // seconds really watched, so skipping ahead doesn't count as watching
+v.onloadstart=()=>{seen=0;last=0};v.onseeking=()=>{last=v.currentTime};
+v.ontimeupdate=()=>{const t=v.currentTime,d=v.duration;if(!d)return;const step=t-last;if(step>0&&step<1.5)seen+=step;last=t;
+ seek.value=t;seek.style.setProperty('--p',t/d*100+'%');seek.setAttribute('aria-valuetext',`${Math.floor(t)} of ${Math.floor(d)} seconds`);
+ if(!v.paused)[25,50,75].forEach(p=>{if(seen>=d*p/100)count(cur+1,String(p))});
+ if(Math.abs(t-saved)>2){saved=t;store.set(KEY,{ep:cur,t})}
+ if(t>d/2&&ready(cur+1)&&!next.src.endsWith(E[cur+1].src))next.src=E[cur+1].src};
+v.onended=()=>{if(seen>=v.duration*.9)count(cur+1,'finish');const n=cur+1;
+ if(cur===1&&ready(n)&&!store.get('dramafm:joined')&&!store.get(KEY+':asked')){store.set(KEY+':asked',1);store.set(KEY,{ep:n,t:0});return ask('Enjoying it?','Leave your email and we’ll tell you when new episodes and series come out.','Next episode',()=>go(n))}
+ go(n)};
+v.onerror=()=>{if(!v.src)return;$('sub').textContent='This episode didn’t load. Check your connection and press play.';$('tap').onclick=()=>{$('tap').onclick=()=>v.paused?play():v.pause();load(cur,saved);play()}};
+seek.oninput=()=>{v.currentTime=+seek.value};
+$('open').onclick=()=>show($('sheet'),true);$('close').onclick=()=>{show($('sheet'),false);play()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('sheet').hidden=true;go(+b.dataset.i)};
+$('skip').onclick=()=>{show($('ask'),false);after?.()};
+// keep the keyboard inside an open panel, and let Escape close it
+addEventListener('keydown',e=>{const box=[$('sheet'),$('ask')].find(b=>!b.hidden);if(box){if(e.key==='Escape')show(box,false);if(e.key==='Tab'){const f=[...box.querySelectorAll('button,input')].filter(x=>x.offsetParent),a=f[0],z=f.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+ else if(e.key===' '&&document.activeElement===document.body){e.preventDefault();$('tap').click()}});
+$('form').onsubmit=async e=>{e.preventDefault();const em=$('email'),m=$('msg');if(!em.value.trim()||!em.checkValidity()){m.textContent='Enter a full email address, like you@example.com.';em.setAttribute('aria-invalid','true');em.focus();return}
+ em.removeAttribute('aria-invalid');m.textContent='Adding you to the list.';
+ try{const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em.value,from:S.id})});
+  if(r.status===503){m.textContent='Sign-ups aren’t open yet, so your email wasn’t saved.';return}if(r.status===400){m.textContent='That address doesn’t look right. Check it and try again.';return}if(!r.ok)throw 0;
+  store.set('dramafm:joined',1);m.textContent='You’re on the list.';$('form').hidden=true;$('skip').focus()}
+ catch{m.textContent='That didn’t go through. Check your connection and press the button again.'}};
+
+// start where the link points, or where this viewer left off, or at the beginning
+const asked=/^#ep(\d+)$/.exec(location.hash),mark=store.get(KEY),want=asked?asked[1]-1:mark?.ep;
+if(want>0&&!ready(want)&&asked){load(0);go(want)}
+else{const i=ready(want)?want:0;load(i,mark?.ep===i?mark.t:0);play()}
+sound();
+}
+</script>
+</body>
+</html>

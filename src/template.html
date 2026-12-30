@@ -212,8 +212,6 @@ form .btn{min-height:56px;border-radius:28px}
 
 <script>
 {
-// Paste your email service's form URL here to start collecting sign-ups.
-const SIGNUP_URL='';
 const SC=%SCENES%;
 const ART=%ART%;
 // Stories: image and audio name, title, genre, moods, premise
@@ -271,9 +269,8 @@ const row=$('hall');row.addEventListener('keydown',e=>{const d={ArrowRight:1,Arr
 $('form').addEventListener('submit',async e=>{e.preventDefault();const em=$('email'),m=$('msg');
  if(!em.value.trim()||!em.checkValidity()){m.textContent='Enter a full email address, like you@example.com.';em.setAttribute('aria-invalid','true');em.focus();return}
  em.removeAttribute('aria-invalid');
- if(!SIGNUP_URL){m.textContent='Sign-ups aren’t open yet, so your email wasn’t saved. Please check back soon.';return}
  m.textContent='Adding you to the list.';
- try{const r=await fetch(SIGNUP_URL,{method:'POST',body:new FormData($('form')),headers:{Accept:'application/json'}});if(!r.ok)throw 0;m.textContent='You’re on the early access list. We’ll email you when we launch.';$('form').reset()}
+ try{const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em.value,from:'home'})});if(r.status===503){m.textContent='Sign-ups aren’t open yet, so your email wasn’t saved. Please check back soon.';return}if(r.status===400){m.textContent='That address doesn’t look right. Check it and try again.';return}if(!r.ok)throw 0;m.textContent='You’re on the early access list. We’ll email you when we launch.';$('form').reset()}
  catch{m.textContent='That didn’t go through. Check your connection and press the button again.'}});
 }
 </script>
