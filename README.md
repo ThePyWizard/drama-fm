@@ -33,7 +33,8 @@ Test the `api/` files with `node --test test/api.test.js`.
 - **Swap an episode for a new cut:** save the new file over the old one with the same name. Nothing else changes. To change its picture, do the same in `docs/covers/same-shoes/`.
 - **Free episodes:** everything in `docs/` and this repository is public, and old versions stay in the history. The build stops if an episode past the free ones has a `src`.
 - **Captions:** if they aren't in the picture, add `"captions": "videos/my-series-1.vtt"`.
-- **Teaser:** `teaser` is a short silent clip for the home page. It's optional.
+- **Teaser:** `teaser` is a short silent clip for the phone at the foot of the home page. It's optional.
+- **Covers:** `cover` is the picture with the title on it, for the show and for each episode. `poster` has no words on it and shows while a video loads.
 
 Shrink a video before adding it, so it starts quickly on a phone (about 12 MB for 75 seconds):
 

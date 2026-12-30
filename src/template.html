@@ -26,8 +26,6 @@ section{padding-top:clamp(96px,12vw,184px)}
 .show .fine{margin-top:16px;font-size:15px;color:#ffffffb8}
 .art{position:relative;height:clamp(480px,100svh - 150px,820px);aspect-ratio:9/16;background:#0c0a09;box-shadow:0 40px 110px #000000b8}
 .art>img{width:100%;height:100%;object-fit:cover}
-.art .name{position:absolute;inset:auto 0 0;z-index:1;padding:90px 24px 24px;background:linear-gradient(transparent,#000000e0)}
-.art .name b{display:block;font:400 clamp(32px,2.8vw,44px)/1 var(--story);letter-spacing:-.025em}.art .name span{display:block;margin-top:8px;color:var(--sun);font-weight:600;font-size:15px}
 .art>a{position:absolute;inset:0;z-index:1;border-radius:inherit}.art>a:focus-visible{outline-offset:-4px}
 /* moving pictures sit over the still one and fade in once they are really playing */
 .loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,scale .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}.loop.on{opacity:1}
@@ -45,17 +43,12 @@ section{padding-top:clamp(96px,12vw,184px)}
 .lib .g{display:block;color:var(--dim);font-size:15px}
 .lib .t{display:block;margin-top:8px;font:400 17px/1.36 var(--story);color:#dcd5c9}
 
-/* the lead series, one tall picture per episode */
-.hall{display:flex;gap:6px;height:clamp(480px,47vw,700px);margin-top:clamp(36px,4vw,60px)}
-.hall li{position:relative;flex:1;overflow:hidden;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
-.hall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.hall li::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000000eb)}
-.hall div{position:absolute;inset:auto 22px 22px;z-index:1;white-space:nowrap}
-.hall .n{font:400 52px/1 var(--story)}
-.hall b{display:block;font-weight:600;font-size:18px;margin-top:8px}
-.hall span{font-size:15px;color:#ffffffc9}
-.hall .free{color:var(--sun)}
-.hall a{position:absolute;inset:0;z-index:2;border-radius:inherit}.hall a:focus-visible{outline-offset:-4px}
+/* the lead series, one cover per episode */
+.hall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,60px)}
+.hall a{display:block;border-radius:20px}
+.hall .pic{position:relative;display:block;aspect-ratio:9/16;border-radius:20px;overflow:hidden;isolation:isolate;background:#0c0a09}
+.hall img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.7,.2,1)}.hall a:hover img{scale:1.035}
+.hall a>span:last-child{display:block;margin-top:12px;font-weight:600}.hall .free{color:var(--sun)}.hall .soon{color:var(--dim)}
 
 .pay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,8vw,140px)}
 .pay div{padding:28px 0;border-top:1px solid var(--line)}
@@ -79,7 +72,6 @@ form .btn{min-height:56px;border-radius:28px}
 .phone{width:min(340px,100%);margin:40px auto -110px;aspect-ratio:9/18.6;border-radius:50px;background:#000;border:9px solid #1b1917;box-shadow:0 0 0 1.5px #57514a,0 40px 120px #000;overflow:hidden;position:relative}
 .phone img{width:100%;height:100%;object-fit:cover}
 .phone div{position:absolute;inset:auto 0 0;padding:80px 22px 130px;background:linear-gradient(transparent,#000000e6)}
-.phone b{display:block;font-weight:600;font-size:20px;line-height:1.2}.phone span{color:#ffffffc2;font-size:14px}
 .phone u{display:block;height:3px;background:linear-gradient(90deg,var(--sun) 34%,#ffffff4d 0);margin-top:14px}
 
 
@@ -96,16 +88,15 @@ form .btn{min-height:56px;border-radius:28px}
 /* rounded covers: corner grows with the picture; a faint inner edge keeps dark covers crisp on black */
 .art{border-radius:28px;overflow:hidden;isolation:isolate}.still{right:16px;top:16px}
 .lib .pic,.lib a{border-radius:18px}.lib .pic{isolation:isolate}
-.hall{gap:10px}.hall li{border-radius:20px;isolation:isolate}
-.art::after,.lib .pic::after,.hall li::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff17;pointer-events:none}
+.art::after,.lib .pic::after,.hall .pic::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff17;pointer-events:none}
 @media(max-width:1000px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){
  .show{grid-template-columns:minmax(0,1fr);gap:24px;align-content:start;padding-block:4px 36px}
- .art{order:-1;height:min(56svh,520px);margin-inline:auto}.art .name{padding:70px 18px 18px}
+ .art{order:-1;height:min(56svh,520px);margin-inline:auto}
  .show h1{font-size:clamp(38px,10.6vw,64px)}.show p{margin-top:14px}.show .btn{margin-top:22px;width:100%}.show .fine{margin-top:12px}
  .glow::after{background:linear-gradient(#0000004d,#000000b8 46%)}
  .lib{grid-template-columns:repeat(2,minmax(0,1fr))}.lib .t{font-size:16px}
- .hall{overflow-x:auto;scroll-snap-type:x mandatory;height:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}.hall li,.hall:hover li:not(:hover),.hall li:hover{flex:0 0 62vw;aspect-ratio:9/15;scroll-snap-align:start}
+ .hall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}.hall li{flex:0 0 62vw;max-width:300px;scroll-snap-align:start}
  .how{grid-template-columns:minmax(0,1fr);gap:44px}.how li>div{height:250px}
  .pay,.tale,.end .wrap{grid-template-columns:minmax(0,1fr)}
  .phone{margin-top:12px;width:min(300px,84%)}
@@ -132,7 +123,7 @@ form .btn{min-height:56px;border-radius:28px}
    <a class="btn" href="%WATCH%">%PLAYICON%%WATCHLABEL%</a>
    <p class="fine">%FINE%</p>
   </div>
-  <div class="art" id="art"><img class="on" src="%POSTER%" alt="Carla, a diner waitress in a mustard uniform, faces her ex-husband and her sister" width="720" height="1280">%TEASER%<div class="name"><b>%TITLE%</b><span>%NOW%</span></div><a href="%WATCH%" aria-label="%TITLE%: %WATCHLABEL%"></a></div>
+  <div class="art" id="art"><img class="on" src="%COVER%" alt="Cover of %TITLE%: Carla in her diner uniform, with her ex-husband and her sister" width="1080" height="1920"><a href="%WATCH%" aria-label="%TITLE%: %WATCHLABEL%"></a></div>
  </div>
 </div>
 
@@ -140,7 +131,7 @@ form .btn{min-height:56px;border-radius:28px}
 
 <section id="how"><div class="wrap"><h2>One more episode. It’s only a minute.</h2>
  <ol class="how">
-  <li><div class="shot" aria-hidden="true"><img src="%STILL%" alt="" loading="lazy" width="540" height="960"></div><b>Press play</b><p>It fills your phone screen and the next episode starts by itself. Captions are on the picture, so it works with the sound off.</p></li>
+  <li><div class="shot" aria-hidden="true"><img src="%POSTER%" alt="" loading="lazy" width="720" height="1280"></div><b>Press play</b><p>It fills your phone screen and the next episode starts by itself. Captions are on the picture, so it works with the sound off.</p></li>
   <li><div class="talk" aria-hidden="true"><p><small>Caller</small>A hundred and eighty thousand. Against your house.</p><p><small>Carla</small>I never signed that.</p><p><small>Caller</small>Well, somebody did.</p></div><b>Get pulled in</b><p>Family, money, love and betrayal, with no slow start.</p></li>
   <li><div class="eps" aria-hidden="true">%STEPS%</div><b>Find out what happens next</b><p>The first three episodes of every series are free.</p></li>
  </ol></div></section>
@@ -156,7 +147,7 @@ form .btn{min-height:56px;border-radius:28px}
  <div><h2>Don’t miss the next episode.</h2><p>Leave your email and we’ll tell you when there’s more to watch. Drama FM is coming to iPhone and Android too.</p>
   <form id="form" novalidate><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg" required><button class="btn" type="submit">Email me</button></form>
   <p class="msg" id="msg" role="status"></p></div>
- <div class="phone" aria-hidden="true"><img src="%POSTER%" alt="" loading="lazy" width="720" height="1280"><div><b>%TITLE%</b><span>Episode 1</span><u></u></div></div></div>
+ <div class="phone"><img src="%POSTER%" alt="" loading="lazy" width="720" height="1280">%TEASER%<div><u></u></div></div></div>
 </div></section>
 </main>
 
