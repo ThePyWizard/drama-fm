@@ -1,5 +1,5 @@
-"""python build.py: puts src/ together into docs/index.html and docs/stories/*.html (no packages needed)"""
-import json,os,urllib.parse
+"""python build.py: puts src/ together into docs/index.html and docs/stories/*.html, plus docs/watch/*.html for video series (no packages needed)"""
+import html,json,os,re,shutil,sys,urllib.parse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 j=lambda p:json.dumps(json.load(open(p,encoding='utf-8')),ensure_ascii=False,separators=(',',':'))
 L=json.load(open('src/logo.json'));f=lambda v:f'{v:.1f}'
@@ -37,3 +37,25 @@ for s in stories:
     sc=scenes[s['id']]
     write(f"docs/stories/{s['id']}.html",page,{'%ID%':s['id'],'%TITLE%':s['title'],'%GENRE%':s['genre'],'%PREMISE%':s['premise'],'%SYNOPSIS%':''.join(f'<p>{p}</p>' for p in s['synopsis']),
      '%EPISODES%':''.join(episode(i,e,s) for i,e in enumerate(s['episodes'])),'%CUES%':dump(sc['cues']),'%DUR%':str(sc['dur']),**shared})
+
+# video series: one player page each, from src/series.json. "--preview" builds a private copy in preview/site from preview/series.json instead.
+preview='--preview' in sys.argv;out='docs';source='src/series.json'
+if preview:
+    out='preview/site';source='preview/series.json'
+    shutil.rmtree(out,ignore_errors=True);shutil.copytree('docs',out)
+    if os.path.isdir('preview/media'): shutil.copytree('preview/media',out+'/media')
+shutil.rmtree(out+'/watch',ignore_errors=True)
+def local(path,s): # a file a series needs, as the player page (in watch/) should link to it
+    if not os.path.isfile(f'{out}/{path}'): sys.exit(f"{s['id']}: {out}/{path} doesn't exist")
+    return '../'+path
+for s in json.loads(read(source)):
+    if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*',s['id']): sys.exit(f"{s['id']}: use only small letters, numbers and dashes in an id")
+    eps=[]
+    for n,e in enumerate(s['episodes'],1):
+        src=e.get('src')
+        if src and n>s['free']: sys.exit(f"{s['id']}: episode {n} isn't free, but everything in docs/ is public. Remove its src.")
+        eps.append({'title':e['title'],'src':local(src,s) if src else None,'captions':local(e['captions'],s) if src and e.get('captions') else None})
+    if not eps[0]['src']: sys.exit(f"{s['id']}: episode 1 needs a video before the series can go live")
+    os.makedirs(out+'/watch',exist_ok=True)
+    write(f"{out}/watch/{s['id']}.html",read('src/watch.html'),{'%TITLE%':html.escape(s['title']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':local(s['poster'],s),
+     '%SERIES%':dump({'id':s['id'],'title':s['title'],'episodes':eps}).replace('<','\\u003c'),**shared})
