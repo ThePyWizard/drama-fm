@@ -5,12 +5,12 @@ A plain static site: no framework and no packages.
 - `docs/` is the finished site. Host this folder.
 - `src/template.html` holds the home page text, styles and script.
 - `src/story.html` is the layout of a story page. The build makes one per story in `docs/stories/`.
-- `src/stories.json` holds every story's title, synopsis and episodes.
+- `src/stories.json` holds the stories in development: title, synopsis and planned episodes.
 - `src/base.css` holds the styles both kinds of page share.
 - `src/loader.html` is the opening eye animation.
-- `src/scenes.json` holds the captions and timing for each audio sample.
+- `src/scenes.json` holds the captions and timing for each story's voice teaser.
 - `src/watch.html` is the vertical video player. The build makes one per series in `docs/watch/`.
-- `src/series.json` lists the video series. It's empty until the first one is ready.
+- `src/series.json` lists the video series.
 - `api/` saves email sign-ups and counts how far viewers get. Vercel runs it.
 - `brand/` has the logo and app icons as SVG and PNG.
 
@@ -25,16 +25,22 @@ Open http://localhost:8000 to check it. Sign-ups and counts made here go to a th
 
 Test the `api/` files with `node --test test/api.test.js`.
 
-## Add a video series
+## Add or change a video series
 
-Put the videos in `docs/videos/`, add the series to `src/series.json` and build. The page is `/watch/<id>`, so an ad can link straight to it.
+`src/series.json` lists the series. The home page leads with the first one, and each has its player at `/watch/<id>`, so an ad can link straight to it.
 
-    [{"id": "my-series", "title": "My Series", "premise": "One line about it.", "poster": "covers/l/my-series.jpg", "free": 3,
-      "episodes": [{"title": "First", "src": "videos/my-series-1.mp4"}, {"title": "Second"}]}]
+- **Put an episode out:** save its video under the name in `src`, such as `docs/videos/same-shoes-1.mp4`, then run `python build.py`. Until the file is there, the site says "Coming soon" and the build tells you so.
+- **Swap an episode for a new cut:** save the new file over the old one with the same name. Nothing else changes. To change its picture, do the same in `docs/covers/same-shoes/`.
+- **Free episodes:** everything in `docs/` and this repository is public, and old versions stay in the history. The build stops if an episode past the free ones has a `src`.
+- **Captions:** if they aren't in the picture, add `"captions": "videos/my-series-1.vtt"`.
+- **Teaser:** `teaser` is a short silent clip for the phone at the foot of the home page. It's optional.
+- **Covers:** `cover` is the picture with the title on it, for the show and for each episode. `poster` has no words on it and shows while a video loads.
 
-- An episode without `src` shows as "Coming soon". Add `"captions": "videos/my-series-1.vtt"` if the captions aren't in the picture.
-- Everything in `docs/` and this repository is public. The build stops if an episode past the free ones has a `src`.
-- To try a series privately, put the same list in `preview/series.json` and its videos in `preview/media/` (`"src": "media/1.mp4"`). Then run `python build.py --preview` and `node test/server.js preview/site`. Git ignores `preview/`.
+Shrink a video before adding it, so it starts quickly on a phone (about 12 MB for 75 seconds):
+
+    ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out.mp4
+
+To see videos on the site privately first, put them in `preview/media/videos/` with the same names. Then run `python build.py --preview` and `node test/server.js preview/site`. Git ignores `preview/`.
 
 ## Before launch
 
@@ -43,7 +49,7 @@ Put the videos in `docs/videos/`, add the series to `src/series.json` and build.
 - Give the preview deployments a separate store, or none, so tests don't mix with real viewers.
 - Publish a privacy notice that covers the saved emails and the random viewer number kept in the browser.
 - Confirm the pricing text. "Three episodes free, then unlock" is sample wording.
-- Confirm the story names, synopses, episode names and episode lengths, which are also samples.
+- Confirm the names, synopses and episodes of the stories in development, which are also samples.
 
 ## Put it live
 

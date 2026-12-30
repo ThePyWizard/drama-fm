@@ -1,4 +1,4 @@
-"""python build.py: puts src/ together into docs/index.html and docs/stories/*.html, plus docs/watch/*.html for video series (no packages needed)"""
+"""python build.py: puts src/ together into docs/index.html, docs/stories/*.html and docs/watch/*.html (no packages needed)"""
 import html,json,os,re,shutil,sys,urllib.parse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 j=lambda p:json.dumps(json.load(open(p,encoding='utf-8')),ensure_ascii=False,separators=(',',':'))
@@ -14,48 +14,57 @@ def write(p,s,parts):
     open(p,'w',encoding='utf-8',newline='\n').write(s)
 dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(',',':'))
 scenes=json.loads(read('src/scenes.json'));stories=json.loads(read('src/stories.json'))
-FREE=3 # episodes at the start of every story that cost nothing
 shared={'%BASE%':read('src/base.css'),'%LOGO%':logo,'%ICON%':icon}
 
-# home page
-talk=''.join(f"<p><small>{c['who']}</small>{c['text']}</p>" for c in scenes['room-9']['cues'][3:6])
-crop=['30%','52%','48%','46%','84%'] # which part of each Room 9 picture to keep when narrow
-room9=next(s for s in stories if s['id']=='room-9')
-ep=[[t,n,int(i<FREE),crop[i]] for i,(t,n,_) in enumerate(room9['episodes'])]
-write('docs/index.html',read('src/template.html'),{'%TALK%':talk,'%LOADER%':load,'%SCENES%':j('src/scenes.json'),'%ART%':j('src/art.json'),'%EP%':dump(ep),
- '%STORIES%':dump([[s[k] for k in ('id','title','genre','moods','premise')] for s in stories]),**shared})
-
 # one page per story
-def episode(i,e,s):
-    title,length,blurb=e;n=i+1;free=i<FREE;d=scenes[s['id']]['dur']
-    if n==1: panel=f'''<div class="cap"><p class="who" id="who">Episode 1</p><p class="line" id="line">Hear how it starts.</p></div><button class="btn" id="play" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pl"/></svg><span>Hear the opening</span></button><div class="seek"><span id="now">0:00</span><input type="range" id="seek" min="0" max="{d}" step="0.1" value="0" aria-label="Position in the scene"><span>{int(d//60)}:{int(d%60):02}</span></div>'''
-    else: panel=f'''<p class="note">Episode {n} isn’t out yet. {"It will be free to hear when Drama FM launches." if free else "You’ll be able to unlock it when Drama FM launches."}</p><a class="btn" href="../index.html#join">Get early access</a>'''
-    return f'''<details id="ep{n}"{" open" if n==1 else ""}><summary><span class="num">{n}</span><span><b>{title}</b><span class="blurb">{blurb}</span></span><span class="len">{length}<em{' class="free"' if free else ''}>{"Free" if free else "Unlock"}</em></span><svg class="chev" viewBox="0 0 18 18" aria-hidden="true"><path d="m3 6 6 6 6-6"/></svg></summary><div class="panel">{panel}</div></details>'''
+def episode(i,e): return f'''<li id="ep{i+1}"><span class="num">{i+1}</span><span><b>{e[0]}</b><span class="blurb">{e[1]}</span></span></li>'''
 os.makedirs('docs/stories',exist_ok=True)
 page=read('src/story.html')
 for s in stories:
     sc=scenes[s['id']]
     write(f"docs/stories/{s['id']}.html",page,{'%ID%':s['id'],'%TITLE%':s['title'],'%GENRE%':s['genre'],'%PREMISE%':s['premise'],'%SYNOPSIS%':''.join(f'<p>{p}</p>' for p in s['synopsis']),
-     '%EPISODES%':''.join(episode(i,e,s) for i,e in enumerate(s['episodes'])),'%CUES%':dump(sc['cues']),'%DUR%':str(sc['dur']),**shared})
+     '%EPISODES%':''.join(episode(i,e) for i,e in enumerate(s['episodes'])),'%CUES%':dump(sc['cues']),'%DUR%':str(sc['dur']),**shared})
 
-# video series: one player page each, from src/series.json. "--preview" builds a private copy in preview/site from preview/series.json instead.
-preview='--preview' in sys.argv;out='docs';source='src/series.json'
+# "--preview" builds a private copy of the whole site in preview/site, with the files in preview/media laid over it
+preview='--preview' in sys.argv;out='docs'
 if preview:
-    out='preview/site';source='preview/series.json'
+    out='preview/site'
     shutil.rmtree(out,ignore_errors=True);shutil.copytree('docs',out)
-    if os.path.isdir('preview/media'): shutil.copytree('preview/media',out+'/media')
+    if os.path.isdir('preview/media'): shutil.copytree('preview/media',out,dirs_exist_ok=True)
+
+# video series: one player page each, from src/series.json. An episode shows as "Coming soon" until its video file is there.
 shutil.rmtree(out+'/watch',ignore_errors=True)
-def local(path,s): # a file a series needs, as the player page (in watch/) should link to it
-    if not os.path.isfile(f'{out}/{path}'): sys.exit(f"{s['id']}: {out}/{path} doesn't exist")
-    return '../'+path
-for s in json.loads(read(source)):
+def here(path): return os.path.isfile(f'{out}/{path}')
+def need(path,s):
+    if not here(path): sys.exit(f"{s['id']}: {out}/{path} doesn't exist")
+    return path
+series=json.loads(read('src/series.json'))
+for s in series:
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*',s['id']): sys.exit(f"{s['id']}: use only small letters, numbers and dashes in an id")
     eps=[]
     for n,e in enumerate(s['episodes'],1):
         src=e.get('src')
         if src and n>s['free']: sys.exit(f"{s['id']}: episode {n} isn't free, but everything in docs/ is public. Remove its src.")
-        eps.append({'title':e['title'],'src':local(src,s) if src else None,'captions':local(e['captions'],s) if src and e.get('captions') else None})
-    if not eps[0]['src']: sys.exit(f"{s['id']}: episode 1 needs a video before the series can go live")
+        need(e['cover'],s)
+        e['out']=bool(src) and here(src)
+        if src and not e['out']: print(f"{s['id']}: episode {n} shows as coming soon, because {out}/{src} isn't there yet")
+        eps.append({'title':e['title'],'src':'../'+src if e['out'] else None,'captions':'../'+need(e['captions'],s) if e['out'] and e.get('captions') else None})
+    need(s['cover'],s);need(s['poster'],s);s['live']=s['episodes'][0]['out']
+    if not s['live']: continue
     os.makedirs(out+'/watch',exist_ok=True)
-    write(f"{out}/watch/{s['id']}.html",read('src/watch.html'),{'%TITLE%':html.escape(s['title']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':local(s['poster'],s),
+    write(f"{out}/watch/{s['id']}.html",read('src/watch.html'),{'%TITLE%':html.escape(s['title']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':'../'+s['poster'],
      '%SERIES%':dump({'id':s['id'],'title':s['title'],'episodes':eps}).replace('<','\\u003c'),**shared})
+
+# home page: leads with the first series in the list
+s=series[0];t=html.escape(s['title']);teaser=s.get('teaser')
+def tile(n,e):
+    link=f"watch/{s['id']}.html#ep{n}" if e['out'] else '#join'
+    status='Watch free' if e['out'] else 'Coming soon'
+    return f"""<li><a href="{link}" aria-label="{t}, episode {n}: {html.escape(e['title'])}. {'Watch free' if e['out'] else 'Coming soon, get an email when it’s out'}"><span class="pic"><img src="{e['cover']}" alt="" width="720" height="1280" loading="lazy"></span><span class="{'free' if e['out'] else 'soon'}">{status}</span></a></li>"""
+def step(n,e): return f"<p><i>{n}</i>{html.escape(e['title'])}<em{' class=free' if n<=s['free'] else ''}>{'Free' if n<=s['free'] else 'Coming soon'}</em></p>"
+write(out+'/index.html',read('src/template.html'),{
+ '%WATCH%':f"watch/{s['id']}.html" if s['live'] else '#join','%WATCHLABEL%':'Watch episode 1' if s['live'] else 'Tell me when it’s out',
+ '%TEASER%':f'<video class="loop" id="film" src="{teaser}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="still" id="still" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pa"/></svg></button>' if teaser and here(teaser) else '',
+ '%TITLE%':t,'%SGENRE%':html.escape(s['genre']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':s['poster'],'%PLAYICON%':'<svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pl"/></svg>' if s['live'] else '','%FINE%':'The first three episodes are free. No app and no account needed.' if s['live'] else 'Coming soon. The first three episodes will be free.','%COVER%':s['cover'],
+ '%TILES%':''.join(tile(n,e) for n,e in enumerate(s['episodes'],1)),'%STEPS%':''.join(step(n,e) for n,e in enumerate(s['episodes'][:4],1)),
+ '%LOADER%':load,'%STORIES%':dump([[x[k] for k in ('id','title','genre','premise')] for x in stories]),**shared})

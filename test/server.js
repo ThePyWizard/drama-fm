@@ -24,7 +24,5 @@ const start=(root,port=0)=>new Promise(done=>store.listen(0,'127.0.0.1',()=>{
 module.exports={start};
 if(require.main===module){
   const root=process.argv[2]||'docs';process.env.REPORT_PASSWORD??='local';
-  // a preview folder has its own series list, which the api should accept
-  const list=path.resolve(root,'../series.json');if(fs.existsSync(list))require('../src/series.json').push(...JSON.parse(fs.readFileSync(list,'utf8')));
   start(root,8000).then(s=>console.log(`${s.url}  (report password: ${process.env.REPORT_PASSWORD})`));
 }
