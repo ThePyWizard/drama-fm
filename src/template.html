@@ -68,6 +68,7 @@ form label{width:100%;font-weight:600}
 input[type=email]{flex:1 1 230px;min-height:56px;border:1px solid #8b8479;border-radius:28px;background:#000000a6;color:var(--text);padding:0 22px;font:16px Geist,"Helvetica Neue",Arial,sans-serif}
 input::placeholder{color:#9a9389}
 form .btn{min-height:56px;border-radius:28px}
+.end .fineprint{font-size:15px;margin-top:12px}.fineprint a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding-block:8px}
 .end .msg{font-size:16px;margin-top:14px;min-height:3.1em}
 .phone{width:min(340px,100%);margin:40px auto -110px;aspect-ratio:9/18.6;border-radius:50px;background:#000;border:9px solid #1b1917;box-shadow:0 0 0 1.5px #57514a,0 40px 120px #000;overflow:hidden;position:relative}
 .phone img{width:100%;height:100%;object-fit:cover}
@@ -146,12 +147,12 @@ form .btn{min-height:56px;border-radius:28px}
 <section class="end" id="join"><div class="wrap">
  <div><h2>Don’t miss the next episode.</h2><p>Leave your email and we’ll tell you when there’s more to watch. Drama FM is coming to iPhone and Android too.</p>
   <form id="form" novalidate><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg" required><button class="btn" type="submit">Email me</button></form>
-  <p class="msg" id="msg" role="status"></p></div>
+  <p class="fineprint"><a href="privacy.html">How we use your email</a></p><p class="msg" id="msg" role="status"></p></div>
  <div class="phone"><img src="%POSTER%" alt="" loading="lazy" width="720" height="1280">%TEASER%<div><u></u></div></div></div>
 </div></section>
 </main>
 
-<footer><div class="wrap foot"><a class="logo" href="#home" aria-label="Drama FM">%LOGO%</a><a href="#series">%TITLE%</a><a href="#stories">Coming next</a><a href="#pay">Pricing</a><a href="#join">Get updates</a><p>Our dramas are made with AI. The people in them aren’t real. © 2026 Drama FM</p></div></footer>
+<footer><div class="wrap foot"><a class="logo" href="#home" aria-label="Drama FM">%LOGO%</a><a href="#series">%TITLE%</a><a href="#stories">Coming next</a><a href="#pay">Pricing</a><a href="#join">Get updates</a><a href="privacy.html">Privacy</a><p>Our dramas are made with AI. The people in them aren’t real. © 2026 Drama FM</p></div></footer>
 
 <script>
 {

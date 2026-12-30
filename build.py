@@ -55,6 +55,11 @@ for s in series:
     write(f"{out}/watch/{s['id']}.html",read('src/watch.html'),{'%TITLE%':html.escape(s['title']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':'../'+s['poster'],
      '%SERIES%':dump({'id':s['id'],'title':s['title'],'episodes':eps}).replace('<','\\u003c'),**shared})
 
+# privacy notice
+write(out+'/privacy.html',read('src/privacy.html'),shared)
+todo=sorted(set(re.findall(r'<mark>(\[.*?\])</mark>',read('src/privacy.html'))))
+if todo: print('src/privacy.html still needs: '+', '.join(todo))
+
 # home page: leads with the first series in the list
 s=series[0];t=html.escape(s['title']);teaser=s.get('teaser')
 def tile(n,e):

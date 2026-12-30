@@ -6,6 +6,7 @@ A plain static site: no framework and no packages.
 - `src/template.html` holds the home page text, styles and script.
 - `src/story.html` is the layout of a story page. The build makes one per story in `docs/stories/`.
 - `src/stories.json` holds the stories in development: title, synopsis and planned episodes.
+- `src/privacy.html` is the privacy notice. Change it whenever the site starts to save something new.
 - `src/base.css` holds the styles both kinds of page share.
 - `src/loader.html` is the opening eye animation.
 - `src/scenes.json` holds the captions and timing for each story's voice teaser.
@@ -47,7 +48,7 @@ To see videos on the site privately first, put them in `preview/media/videos/` w
 - In the Vercel project, open Storage and connect an Upstash Redis store. Until then the email form tells visitors that sign-ups aren't open and saves nothing, and viewing isn't counted.
 - Add a `REPORT_PASSWORD` environment variable in the Vercel project, then redeploy. `/api/report` asks for it (any user name) and shows sign-ups and where viewers stop.
 - Give the preview deployments a separate store, or none, so tests don't mix with real viewers.
-- Publish a privacy notice that covers the saved emails and the random viewer number kept in the browser.
+- Fill in the marked gaps in `src/privacy.html`. The build lists the ones that are left. To delete someone's address when they ask, run `HDEL signups their@address` in the Upstash console.
 - Confirm the pricing text. "Three episodes free, then unlock" is sample wording.
 - Confirm the names, synopses and episodes of the stories in development, which are also samples.
 
