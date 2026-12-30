@@ -1,1 +1,11 @@
-[]
+[
+{"id":"same-shoes","title":"Same Shoes","genre":"Family drama",
+"premise":"Somebody signed Carla’s name on a $180,000 loan against her house. The paper has her own sister’s stamp on it, and the sister is marrying Carla’s ex-husband on Saturday.",
+"poster":"covers/same-shoes/poster.jpg","teaser":"videos/same-shoes-teaser.mp4","free":3,
+"episodes":[
+{"title":"Same Shoes","src":"videos/same-shoes-1.mp4","still":"covers/same-shoes/1.jpg"},
+{"title":"Ask Mom","src":"videos/same-shoes-2.mp4","still":"covers/same-shoes/2.jpg"},
+{"title":"New Roof","src":"videos/same-shoes-3.mp4","still":"covers/same-shoes/3.jpg"},
+{"title":"Go Ahead, Baby","still":"covers/same-shoes/4.jpg"},
+{"title":"You Still There?","still":"covers/same-shoes/5.jpg"}]}
+]
