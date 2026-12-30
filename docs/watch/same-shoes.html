@@ -69,7 +69,7 @@ body{height:100dvh;overflow:hidden}
 .list i{font:400 24px/1 var(--story);color:var(--dim)}.list [aria-current] :is(i,b){color:var(--sun)}.list small{color:var(--dim);font-size:14px}
 form{display:grid;gap:10px;margin-top:18px}form label{font-weight:600}
 input[type=email]{min-height:52px;border:1px solid #8b8479;border-radius:26px;background:#000;color:var(--text);padding:0 20px;font:16px Geist,"Helvetica Neue",Arial,sans-serif}
-.made{font-size:14px;color:var(--dim)!important}.msg{min-height:1.5em;font-size:15px}.plain{width:100%;min-height:48px;text-align:center;font-weight:600}
+.made a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding-block:8px}.made{font-size:14px;color:var(--dim)!important}.msg{min-height:1.5em;font-size:15px}.plain{width:100%;min-height:48px;text-align:center;font-weight:600}
 </style>
 </head>
 <body>
@@ -83,10 +83,10 @@ input[type=email]{min-height:52px;border:1px solid #8b8479;border-radius:26px;ba
   <button class="unmute" id="unmute" type="button" hidden>Tap for sound</button>
   <div class="foot2"><div class="now"><div><b id="title"></b><small id="sub"></small></div><button id="open" type="button">Episodes</button></div>
    <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Position in the episode"></div>
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Episodes" hidden><div class="card"><div class="head2"><h2>Episodes</h2><button class="icon" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><ol class="list" id="list"></ol><p class="made">Made with AI. The people in it aren’t real.</p></div></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Episodes" hidden><div class="card"><div class="head2"><h2>Episodes</h2><button class="icon" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><ol class="list" id="list"></ol><p class="made">Made with AI. The people in it aren’t real. <a href="../privacy.html">Privacy</a></p></div></div>
   <div class="sheet" id="ask" role="dialog" aria-modal="true" aria-labelledby="askh" hidden><div class="card"><h2 id="askh"></h2><p id="askp"></p>
    <form id="form" novalidate><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg" required><button class="btn" type="submit">Email me</button></form>
-   <p class="msg" id="msg" role="status"></p><button class="plain" id="skip" type="button"></button></div></div>
+   <p class="made"><a href="../privacy.html">How we use your email</a></p><p class="msg" id="msg" role="status"></p><button class="plain" id="skip" type="button"></button></div></div>
  </div>
 </main>
 <script>
