@@ -1,6 +1,6 @@
 # Drama FM website
 
-A plain static site: no framework and no packages.
+A plain static site: no framework and no packages. Only the optional Higgsfield script below needs packages.
 
 - `docs/` is the finished site. Host this folder.
 - `src/template.html` holds the home page text, styles and script.
@@ -41,6 +41,18 @@ Shrink a video before adding it, so it starts quickly on a phone (about 12 MB fo
     ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out.mp4
 
 To see videos on the site privately first, put them in `preview/media/videos/` with the same names. Then run `python build.py --preview` and `node test/server.js preview/site`. Git ignores `preview/`.
+
+## Higgsfield video test
+
+`main.py` makes one 5-second test video with the Higgsfield API. Every run is billed.
+
+1. Put `HF_KEY=key-id:key-secret` in `.env.local`. Git ignores this file. Never commit the key or use it in `src/` or `docs/`, which are public.
+2. Run:
+
+       pip install -r requirements.txt
+       python main.py
+
+It prints the video URL, or the reason there isn't one.
 
 ## Before launch
 
