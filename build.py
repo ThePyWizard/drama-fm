@@ -55,16 +55,21 @@ for s in series:
     write(f"{out}/watch/{s['id']}.html",read('src/watch.html'),{'%TITLE%':html.escape(s['title']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':'../'+s['poster'],
      '%SERIES%':dump({'id':s['id'],'title':s['title'],'episodes':eps}).replace('<','\\u003c'),**shared})
 
-# home page: leads with the first series in the list
+# home page: leads with the first series in the list, then a row of covers for each of the others
 s=series[0];t=html.escape(s['title']);teaser=s.get('teaser')
-def tile(n,e):
+def tile(n,e,s=s):
+    t=html.escape(s['title'])
     link=f"watch/{s['id']}.html#ep{n}" if e['out'] else '#join'
     status='Watch free' if e['out'] else 'Coming soon'
     return f"""<li><a href="{link}" aria-label="{t}, episode {n}: {html.escape(e['title'])}. {'Watch free' if e['out'] else 'Coming soon, get an email when it’s out'}"><span class="pic"><img src="{e['cover']}" alt="" width="720" height="1280" loading="lazy"></span><span class="{'free' if e['out'] else 'soon'}">{status}</span></a></li>"""
+def tiles(s): return ''.join(tile(n,e,s) for n,e in enumerate(s['episodes'],1))
+def row(s): return f"""
+<section id="{s['id']}"><div class="wrap"><div class="tale"><h2>{html.escape(s['title'])}</h2><p>{html.escape(s['premise'])}</p></div><ol class="hall" tabindex="0" aria-label="{html.escape(s['title'])} episodes">{tiles(s)}</ol></div></section>
+"""
 def step(n,e): return f"<p><i>{n}</i>{html.escape(e['title'])}<em{' class=free' if n<=s['free'] else ''}>{'Free' if n<=s['free'] else 'Coming soon'}</em></p>"
 write(out+'/index.html',read('src/template.html'),{
  '%WATCH%':f"watch/{s['id']}.html" if s['live'] else '#join','%WATCHLABEL%':'Watch episode 1' if s['live'] else 'Tell me when it’s out',
  '%TEASER%':f'<video class="loop" id="film" src="{teaser}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="still" id="still" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pa"/></svg></button>' if teaser and here(teaser) else '',
  '%TITLE%':t,'%SGENRE%':html.escape(s['genre']),'%PREMISE%':html.escape(s['premise']),'%POSTER%':s['poster'],'%PLAYICON%':'<svg viewBox="0 0 22 22" aria-hidden="true"><use href="#pl"/></svg>' if s['live'] else '','%FINE%':'The first three episodes are free. No app and no account needed.' if s['live'] else 'Coming soon. The first three episodes will be free.','%COVER%':s['cover'],
- '%TILES%':''.join(tile(n,e) for n,e in enumerate(s['episodes'],1)),'%STEPS%':''.join(step(n,e) for n,e in enumerate(s['episodes'][:4],1)),
+ '%TILES%':tiles(s),'%MORE%':''.join(map(row,series[1:])),'%STEPS%':''.join(step(n,e) for n,e in enumerate(s['episodes'][:4],1)),
  '%LOADER%':load,'%STORIES%':dump([[x[k] for k in ('id','title','genre','premise')] for x in stories]),**shared})

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch Stone Cold Princess | Drama FM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Princess Wren is turning to stone. She has three nights to be forgiven by three men she hurt, and she can’t tell any of them that somebody poisoned her.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-92 -319 1024 1024'%3E%3Crect x='-92' y='-319' width='1024' height='1024' rx='230' fill='%23140A10'/%3E%3Cpath fill='%23FFC928' fill-rule='evenodd' d='M0 92H404A202 202 0 0 1 0 92ZM194 92A88 88 0 0 0 370 92ZM436 92H840A202 202 0 0 1 436 92ZM630 92A88 88 0 0 0 806 92Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* shared by the home page and every story page */
+:root{color-scheme:dark;--sun:#FFC928;--ink:#140A10;--text:#F6F1E7;--dim:#AAA297;--line:#ffffff1f;--lamp:#7a5a10;--pad:clamp(20px,4.6vw,72px);--story:Newsreader,"Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px;background:#000}
+body{margin:0;background:#000;color:var(--text);font:400 16px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;padding:0;font-weight:inherit}ul,ol{list-style:none}
+h2{font:400 clamp(34px,4.3vw,62px)/1.04 var(--story);letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+img{display:block;height:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:4px}
+.wrap{padding-inline:var(--pad);max-width:1680px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--sun);color:var(--ink);font-weight:600}
+.btn:hover{background:#ffd75c}
+header{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);min-height:88px}
+.logo{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;flex:none}
+.logo svg{height:25px;width:auto;display:block}.logo .eyes{fill:var(--sun)}.logo .word{fill:var(--text)}
+header nav{display:flex;gap:clamp(18px,2.6vw,40px)}
+header a:not(.logo){display:flex;align-items:center;min-height:44px;font-weight:500;font-size:15px}
+header nav a{color:#ffffffc4}header nav a:hover{color:#fff}
+header .join{white-space:nowrap;border:1px solid #ffffff57;border-radius:22px;padding:0 20px}
+header .join:hover{background:#fff;border-color:#fff;color:#000}
+input[type=range]{--p:0%;appearance:none;flex:1;height:24px;margin:0;background:linear-gradient(90deg,var(--sun) var(--p),#ffffff45 0) center/100% 3px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--sun)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--sun)}
+footer{border-top:1px solid var(--line);background:#000;position:relative}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px;padding-block:34px 44px;color:var(--dim);font-size:15px}
+.foot a:not(.logo){min-height:44px;display:flex;align-items:center}.foot a:hover{color:var(--text)}
+.foot .logo{color:var(--text)}.foot p{width:100%}
+@media(max-width:820px){header{min-height:68px}header nav{display:none}}
+@media(max-width:560px){header .logo svg{height:16px}header a.join{padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+body{height:100dvh;overflow:hidden}
+.room{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate}
+.room>img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(40px);opacity:.35;z-index:-1}
+.screen{position:relative;height:100dvh;width:min(100vw,100dvh*9/16);background:#000;overflow:hidden}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tap{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;outline-offset:-6px}
+.tap span{width:84px;height:84px;border-radius:50%;background:#000000a6;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.paused .tap span{opacity:1}.tap svg{width:34px;height:34px;fill:#fff}
+.bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 40px;background:linear-gradient(#000000b3,transparent);pointer-events:none}
+.bar>*{pointer-events:auto}.bar .logo svg{height:16px}
+.icon{width:44px;height:44px;border-radius:50%;background:#00000080;display:grid;place-items:center;flex:none}.icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.unmute{position:absolute;top:calc(68px + env(safe-area-inset-top));left:50%;translate:-50% 0;min-height:44px;padding:0 20px;border-radius:22px;background:#fff;color:#000;font-weight:600;white-space:nowrap}
+.foot2{position:absolute;inset:auto 0 0;padding:56px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000000d9);pointer-events:none}
+.foot2>*{pointer-events:auto}
+.now{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.now b{display:block;font-weight:600;line-height:1.3}.now small{color:#ffffffc9;font-size:14px}
+.now button{min-height:44px;padding:0 18px;border-radius:22px;background:#ffffff2e;font-weight:600;white-space:nowrap}
+.foot2 input{width:100%;margin-top:6px;display:block}
+.sheet{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;background:#000000b3}
+.card{background:#1a1715;border-radius:24px 24px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));max-height:86%;overflow:auto}
+.card h2{font-size:32px}.card>p{margin-top:10px;color:#ffffffd1}
+.head2{display:flex;align-items:center;justify-content:space-between}
+.list{margin-top:12px}.list button{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;min-height:56px;border-bottom:1px solid var(--line);font-weight:500}
+.list i{font:400 24px/1 var(--story);color:var(--dim)}.list [aria-current] :is(i,b){color:var(--sun)}.list small{color:var(--dim);font-size:14px}
+form{display:grid;gap:10px;margin-top:18px}form label{font-weight:600}
+input[type=email]{min-height:52px;border:1px solid #8b8479;border-radius:26px;background:#000;color:var(--text);padding:0 20px;font:16px Geist,"Helvetica Neue",Arial,sans-serif}
+.made{font-size:14px;color:var(--dim)!important}.msg{min-height:1.5em;font-size:15px}.plain{width:100%;min-height:48px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<main class="room"><img src="../covers/stone-cold-princess/poster.jpg" alt="">
+ <div class="screen paused" id="screen">
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Stone Cold Princess</h1>
+  <video id="v" playsinline poster="../covers/stone-cold-princess/poster.jpg"></video>
+  <button class="tap" id="tap" type="button" aria-label="Play"><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 2v18l14-9z"/></svg></span></button>
+  <div class="bar"><a class="logo" href="../index.html" aria-label="Drama FM home"><svg viewBox="0.0 -274.5 2918.3 280.5" aria-hidden="true"><path class="eyes" fill-rule="evenodd" d="M0 -202H404A202 202 0 0 1 0 -202ZM194 -202A88 88 0 0 0 370 -202ZM436 -202H840A202 202 0 0 1 436 -202ZM630 -202A88 88 0 0 0 806 -202Z"/><path class="word" d="M1063.8 4Q1032.9 4 1011.5 -8.6Q990.1 -21.2 979 -44.9Q968 -68.5 968 -101Q968 -133.9 978.8 -157.3Q989.7 -180.8 1010.3 -193.4Q1030.9 -206 1060.6 -206Q1096.3 -206 1114.3 -190.6Q1132.3 -175.1 1136.8 -149.9H1148.4V-103.4H1140.8Q1140.8 -124.6 1128.5 -131.1Q1116.3 -137.5 1091.1 -137.5Q1073.8 -137.5 1063.4 -133.9Q1053 -130.3 1048.6 -122.4Q1044.2 -114.6 1044.2 -101Q1044.2 -87.8 1048.6 -79.8Q1053 -71.7 1063.4 -68.3Q1073.8 -64.9 1091.1 -64.9Q1107.9 -64.9 1118.9 -67.7Q1129.9 -70.5 1135.3 -78.4Q1140.8 -86.2 1140.8 -100.6H1148.4L1154 -54.5H1141.6Q1136.8 -24.4 1118.1 -10.2Q1099.5 4 1063.8 4ZM1216.1 0H1145.6V-56.9L1140.8 -62.1V-268.5H1216.1ZM1310.7 0H1235.3V-202H1305.9V-144.3L1310.7 -142.3ZM1310.7 -120.6H1296.7V-149.1H1309.9Q1312.7 -165.9 1320.7 -178.8Q1328.7 -191.6 1342.6 -198.8Q1356.4 -206 1376.4 -206Q1398.9 -206 1412.5 -197Q1426.1 -188 1432.3 -172.3Q1438.5 -156.7 1438.5 -136.3V-96.2H1363.2V-119.8Q1363.2 -132.7 1357.6 -137.7Q1352 -142.7 1337.1 -142.7Q1321.9 -142.7 1316.3 -137.7Q1310.7 -132.7 1310.7 -120.6ZM1665.8 0H1595.3V-44.9H1591.2V-116.6Q1591.2 -131.9 1583.4 -136.1Q1575.6 -140.3 1555.6 -140.3Q1537.1 -140.3 1530.1 -135.9Q1523.1 -131.5 1523.1 -118.6V-117H1447.8V-117.8Q1447.8 -144.7 1461.8 -164.5Q1475.8 -184.4 1501.5 -195.2Q1527.1 -206 1561.2 -206Q1596.5 -206 1619.7 -195Q1643 -184 1654.4 -163.7Q1665.8 -143.5 1665.8 -115ZM1515.1 4Q1481 4 1462.4 -10.8Q1443.8 -25.7 1443.8 -51.3Q1443.8 -65.7 1450.6 -77Q1457.4 -88.2 1471.8 -95.2Q1486.2 -102.2 1509.1 -104.6L1595.3 -113V-71.3L1529.1 -63.7Q1523.9 -63.3 1521.7 -61.3Q1519.5 -59.3 1519.5 -56.1Q1519.5 -51.3 1524.1 -49.9Q1528.7 -48.5 1537.5 -48.5Q1557.6 -48.5 1569.2 -50.7Q1580.8 -52.9 1586 -58.9Q1591.2 -64.9 1591.2 -76.2L1596.9 -77.8V-42.5H1591.2Q1585.6 -21.2 1566.8 -8.6Q1548 4 1515.1 4ZM2062.6 0H1987.2V-101.8Q1987.2 -123 1979.4 -130.9Q1971.6 -138.7 1948 -138.7Q1924.7 -138.7 1917.7 -131.3Q1910.7 -123.8 1910.7 -104.2H1903.1L1896.7 -140.7H1910.3Q1912.7 -157.5 1920.5 -172.3Q1928.3 -187.2 1944.3 -196.6Q1960.4 -206 1986.4 -206Q2012.5 -206 2029.3 -196Q2046.2 -186 2054.4 -168.7Q2062.6 -151.5 2062.6 -129.5ZM1758.8 0H1683.4V-202H1754V-139.9L1758.8 -137.9ZM1910.7 0H1835.3V-101.8Q1835.3 -123 1827.5 -130.9Q1819.7 -138.7 1796.1 -138.7Q1772.8 -138.7 1765.8 -131.3Q1758.8 -123.8 1758.8 -104.2H1751.2L1744.8 -140.7H1758Q1760.4 -157.5 1768 -172.3Q1775.6 -187.2 1791 -196.6Q1806.5 -206 1831.7 -206Q1858.2 -206 1874.6 -195.6Q1891 -185.2 1898.9 -167.7Q1906.7 -150.3 1906.7 -129.5H1910.7ZM2296.2 0H2225.7V-44.9H2221.7V-116.6Q2221.7 -131.9 2213.9 -136.1Q2206.1 -140.3 2186 -140.3Q2167.6 -140.3 2160.6 -135.9Q2153.6 -131.5 2153.6 -118.6V-117H2078.2V-117.8Q2078.2 -144.7 2092.2 -164.5Q2106.3 -184.4 2131.9 -195.2Q2157.6 -206 2191.6 -206Q2226.9 -206 2250.2 -195Q2273.4 -184 2284.8 -163.7Q2296.2 -143.5 2296.2 -115ZM2145.5 4Q2111.5 4 2092.8 -10.8Q2074.2 -25.7 2074.2 -51.3Q2074.2 -65.7 2081 -77Q2087.8 -88.2 2102.3 -95.2Q2116.7 -102.2 2139.5 -104.6L2225.7 -113V-71.3L2159.6 -63.7Q2154.4 -63.3 2152.2 -61.3Q2150 -59.3 2150 -56.1Q2150 -51.3 2154.6 -49.9Q2159.2 -48.5 2168 -48.5Q2188 -48.5 2199.7 -50.7Q2211.3 -52.9 2216.5 -58.9Q2221.7 -64.9 2221.7 -76.2L2227.3 -77.8V-42.5H2221.7Q2216.1 -21.2 2197.2 -8.6Q2178.4 4 2145.5 4ZM2457.8 0H2382.4V-186Q2382.4 -208.8 2395 -227.5Q2407.7 -246.1 2432.9 -257.3Q2458.2 -268.5 2495.4 -268.5H2511.5V-214.8H2483.4Q2462.2 -214.8 2456 -209.8Q2449.8 -204.8 2457.8 -185.6V-173.5ZM2511.5 -140.3H2355.2V-202H2511.5ZM2901.8 0H2826.5V-101.8Q2826.5 -123 2818.7 -130.9Q2810.9 -138.7 2787.2 -138.7Q2764 -138.7 2757 -131.3Q2749.9 -123.8 2749.9 -104.2H2742.3L2735.9 -140.7H2749.5Q2751.9 -157.5 2759.8 -172.3Q2767.6 -187.2 2783.6 -196.6Q2799.6 -206 2825.7 -206Q2851.7 -206 2868.6 -196Q2885.4 -186 2893.6 -168.7Q2901.8 -151.5 2901.8 -129.5ZM2598 0H2522.7V-202H2593.2V-139.9L2598 -137.9ZM2749.9 0H2674.6V-101.8Q2674.6 -123 2666.8 -130.9Q2659 -138.7 2635.3 -138.7Q2612.1 -138.7 2605.1 -131.3Q2598 -123.8 2598 -104.2H2590.4L2584 -140.7H2597.2Q2599.6 -157.5 2607.3 -172.3Q2614.9 -187.2 2630.3 -196.6Q2645.7 -206 2671 -206Q2697.4 -206 2713.9 -195.6Q2730.3 -185.2 2738.1 -167.7Q2745.9 -150.3 2745.9 -129.5H2749.9Z"/></svg></a>
+   <button class="icon" id="mute" type="button" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path id="off" d="m17 9 5 6m0-6-5 6" hidden/></svg></button></div>
+  <button class="unmute" id="unmute" type="button" hidden>Tap for sound</button>
+  <div class="foot2"><div class="now"><div><b id="title"></b><small id="sub"></small></div><button id="open" type="button">Episodes</button></div>
+   <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Position in the episode"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Episodes" hidden><div class="card"><div class="head2"><h2>Episodes</h2><button class="icon" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><ol class="list" id="list"></ol><p class="made">Made with AI. The people in it aren’t real.</p></div></div>
+  <div class="sheet" id="ask" role="dialog" aria-modal="true" aria-labelledby="askh" hidden><div class="card"><h2 id="askh"></h2><p id="askp"></p>
+   <form id="form" novalidate><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg" required><button class="btn" type="submit">Email me</button></form>
+   <p class="msg" id="msg" role="status"></p><button class="plain" id="skip" type="button"></button></div></div>
+ </div>
+</main>
+<script>
+{
+const S={"id":"stone-cold-princess","title":"Stone Cold Princess","episodes":[{"title":"Drink Your Tea","src":"../videos/stone-cold-princess-1.mp4","captions":null},{"title":"No Excuses","src":"../videos/stone-cold-princess-2.mp4","captions":null},{"title":"Too Easy","src":"../videos/stone-cold-princess-3.mp4","captions":null},{"title":"Bottoms Up","src":null,"captions":null},{"title":"Vow Night","src":null,"captions":null}]}; // id, title, episodes: title, file or null, captions or null
+const $=i=>document.getElementById(i),v=$('v'),screen=$('screen'),seek=$('seek'),KEY='dramafm:'+S.id;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch{}}};
+const E=S.episodes,ready=i=>!!E[i]?.src;let cur=0,resumeAt=0,saved=0,after=null;
+
+// Viewing steps. Each viewer counts once per step, and nobody who asks not to be tracked is counted.
+const quiet=navigator.globalPrivacyControl||navigator.doNotTrack==='1',sent=new Set();
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let me=quiet?null:store.get('dramafm:viewer');if(!quiet&&!me){me=newId();store.set('dramafm:viewer',me)}
+const count=(episode,step)=>{const k=episode+step;if(quiet||sent.has(k))return;sent.add(k);fetch('/api/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({series:S.id,episode,step,viewer:me})}).catch(()=>{})};
+const midnight=d=>new Date(d).setHours(0,0,0,0);
+if(!quiet){const first=store.get(KEY+':first')||Date.now();store.set(KEY+':first',first);const days=Math.round((midnight(Date.now())-midnight(first))/864e5);count(0,'visit');if(days===1)count(0,'nextday');if(days>=7&&days<14)count(0,'nextweek')}
+
+$('list').innerHTML=E.map((e,i)=>`<li><button type="button" data-i="${i}"><i>${i+1}</i><b></b><small>${e.src?'':'Coming soon'}</small></button></li>`).join('');
+const rows=[...document.querySelectorAll('#list button')];rows.forEach((b,i)=>b.querySelector('b').textContent=E[i].title);
+
+const next=document.createElement('video');next.preload='auto';next.muted=true;
+const load=(i,t=0)=>{cur=i;resumeAt=t;saved=t;v.innerHTML='';if(E[i].captions){const k=document.createElement('track');Object.assign(k,{kind:'captions',srclang:'en',label:'English',src:E[i].captions,default:true});v.append(k)}
+ v.src=E[i].src;seek.value=0;seek.style.setProperty('--p','0%');$('title').textContent=E[i].title;$('sub').textContent=`${S.title}, episode ${i+1} of ${E.length}`;
+ rows.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));try{history.replaceState(null,'','#ep'+(i+1))}catch{}store.set(KEY,{ep:i,t})};
+const sound=()=>{const off=v.muted;$('on').toggleAttribute('hidden',off);$('off').toggleAttribute('hidden',!off);$('on').style.display=off?'none':'';$('off').style.display=off?'':'none';$('mute').setAttribute('aria-label',off?'Turn sound on':'Turn sound off');if(!off)$('unmute').hidden=true};
+// Browsers often refuse to start with sound. Then it starts silent, with a button for sound.
+const play=async()=>{try{await v.play()}catch(e){if(e.name!=='NotAllowedError'||v.muted)return;v.muted=true;$('unmute').hidden=false;try{await v.play()}catch{v.muted=false;$('unmute').hidden=true}}};
+const show=(box,on)=>{box.hidden=!on;if(on){v.pause();box.querySelector('button:not([hidden]),input').focus()}else $('tap').focus({preventScroll:true})};
+const ask=(h,p,skip,then)=>{$('askh').textContent=h;$('skip').textContent=skip;after=then;const joined=!!store.get('dramafm:joined');$('form').hidden=joined;$('msg').textContent='';$('askp').textContent=joined?'You’re on the list, so we’ll email you when there’s more to watch.':p;show($('ask'),true)};
+const go=i=>{if(ready(i)){load(i);play()}else{count(0,'end');ask(E[i]?`Episode ${i+1} isn’t out yet`:'That’s the last episode','Leave your email and we’ll tell you when there’s more to watch.',ready(0)?'Watch from the start':'Close',()=>{load(0);play()})}};
+
+$('tap').onclick=()=>v.paused?play():v.pause();
+$('mute').onclick=()=>{v.muted=!v.muted};$('unmute').onclick=()=>{v.muted=false;$('unmute').hidden=true;if(v.paused)play()};v.onvolumechange=sound;
+v.onplay=()=>{screen.classList.remove('paused');$('tap').setAttribute('aria-label','Pause')};
+v.onpause=()=>{screen.classList.add('paused');$('tap').setAttribute('aria-label','Play')};
+v.onplaying=()=>count(cur+1,'start');
+v.onloadedmetadata=()=>{seek.max=v.duration;if(resumeAt>1&&resumeAt<v.duration-3){v.currentTime=seen=resumeAt}resumeAt=0};
+let seen=0,last=0; // seconds really watched, so skipping ahead doesn't count as watching
+v.onloadstart=()=>{seen=0;last=0};v.onseeking=()=>{last=v.currentTime};
+v.ontimeupdate=()=>{const t=v.currentTime,d=v.duration;if(!d)return;const step=t-last;if(step>0&&step<1.5)seen+=step;last=t;
+ seek.value=t;seek.style.setProperty('--p',t/d*100+'%');seek.setAttribute('aria-valuetext',`${Math.floor(t)} of ${Math.floor(d)} seconds`);
+ if(!v.paused)[25,50,75].forEach(p=>{if(seen>=d*p/100)count(cur+1,String(p))});
+ if(Math.abs(t-saved)>2){saved=t;store.set(KEY,{ep:cur,t})}
+ if(t>d/2&&ready(cur+1)&&!next.src.endsWith(E[cur+1].src))next.src=E[cur+1].src};
+v.onended=()=>{if(seen>=v.duration*.9)count(cur+1,'finish');const n=cur+1;
+ if(cur===1&&ready(n)&&!store.get('dramafm:joined')&&!store.get(KEY+':asked')){store.set(KEY+':asked',1);store.set(KEY,{ep:n,t:0});return ask('Enjoying it?','Leave your email and we’ll tell you when new episodes and series come out.','Next episode',()=>go(n))}
+ go(n)};
+v.onerror=()=>{if(!v.src)return;$('sub').textContent='This episode didn’t load. Check your connection and press play.';$('tap').onclick=()=>{$('tap').onclick=()=>v.paused?play():v.pause();load(cur,saved);play()}};
+seek.oninput=()=>{v.currentTime=+seek.value};
+$('open').onclick=()=>show($('sheet'),true);$('close').onclick=()=>{show($('sheet'),false);play()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('sheet').hidden=true;go(+b.dataset.i)};
+$('skip').onclick=()=>{show($('ask'),false);after?.()};
+// keep the keyboard inside an open panel, and let Escape close it
+addEventListener('keydown',e=>{const box=[$('sheet'),$('ask')].find(b=>!b.hidden);if(box){if(e.key==='Escape')show(box,false);if(e.key==='Tab'){const f=[...box.querySelectorAll('button,input')].filter(x=>x.offsetParent),a=f[0],z=f.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+ else if(e.key===' '&&document.activeElement===document.body){e.preventDefault();$('tap').click()}});
+$('form').onsubmit=async e=>{e.preventDefault();const em=$('email'),m=$('msg');if(!em.value.trim()||!em.checkValidity()){m.textContent='Enter a full email address, like you@example.com.';em.setAttribute('aria-invalid','true');em.focus();return}
+ em.removeAttribute('aria-invalid');m.textContent='Adding you to the list.';
+ try{const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em.value,from:S.id})});
+  if(r.status===503){m.textContent='Sign-ups aren’t open yet, so your email wasn’t saved.';return}if(r.status===400){m.textContent='That address doesn’t look right. Check it and try again.';return}if(!r.ok)throw 0;
+  store.set('dramafm:joined',1);m.textContent='You’re on the list.';$('form').hidden=true;$('skip').focus()}
+ catch{m.textContent='That didn’t go through. Check your connection and press the button again.'}};
+
+// start where the link points, or where this viewer left off, or at the beginning
+const asked=/^#ep(\d+)$/.exec(location.hash),mark=store.get(KEY),want=asked?asked[1]-1:mark?.ep;
+if(want>0&&!ready(want)&&asked){load(0);go(want)}
+else{const i=ready(want)?want:0;load(i,mark?.ep===i?mark.t:0);play()}
+sound();
+}
+</script>
+</body>
+</html>
