@@ -27,7 +27,7 @@ Test the `api/` files with `node --test test/api.test.js`.
 
 ## Add or change a video series
 
-`src/series.json` lists the series. The home page leads with the first one, and each has its player at `/watch/<id>`, so an ad can link straight to it.
+`src/series.json` lists the series. The home page leads with the first one and shows a row of covers for each of the others. Each has its player at `/watch/<id>`, so an ad can link straight to it.
 
 - **Put an episode out:** save its video under the name in `src`, such as `docs/videos/same-shoes-1.mp4`, then run `python build.py`. Until the file is there, the site says "Coming soon" and the build tells you so.
 - **Swap an episode for a new cut:** save the new file over the old one with the same name. Nothing else changes. To change its picture, do the same in `docs/covers/same-shoes/`.

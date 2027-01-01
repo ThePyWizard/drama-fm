@@ -7,5 +7,14 @@
 {"title":"Ask Mom","src":"videos/same-shoes-2.mp4","cover":"covers/same-shoes/2.jpg"},
 {"title":"New Roof","src":"videos/same-shoes-3.mp4","cover":"covers/same-shoes/3.jpg"},
 {"title":"Go Ahead, Baby","cover":"covers/same-shoes/4.jpg"},
-{"title":"You Still There?","cover":"covers/same-shoes/5.jpg"}]}
+{"title":"You Still There?","cover":"covers/same-shoes/5.jpg"}]},
+{"id":"stone-cold-princess","title":"Stone Cold Princess","genre":"Fantasy romance",
+"premise":"Princess Wren is turning to stone. She has three nights to be forgiven by three men she hurt, and she can’t tell any of them that somebody poisoned her.",
+"cover":"covers/stone-cold-princess/cover.jpg","poster":"covers/stone-cold-princess/poster.jpg","free":3,
+"episodes":[
+{"title":"Drink Your Tea","src":"videos/stone-cold-princess-1.mp4","cover":"covers/stone-cold-princess/1.jpg"},
+{"title":"No Excuses","src":"videos/stone-cold-princess-2.mp4","cover":"covers/stone-cold-princess/2.jpg"},
+{"title":"Too Easy","src":"videos/stone-cold-princess-3.mp4","cover":"covers/stone-cold-princess/3.jpg"},
+{"title":"Bottoms Up","cover":"covers/stone-cold-princess/4.jpg"},
+{"title":"Vow Night","cover":"covers/stone-cold-princess/5.jpg"}]}
 ]
